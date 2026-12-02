@@ -191,6 +191,11 @@
     }
     #main-content { margin-top: 72px; }
     .more-works-container { top: calc(72px + 1rem) !important; }
+    /* Phones: keep the More Works dropdown below the button instead of above it, behind the navbar */
+    @media (max-width: 768px) {
+      .more-works-container { bottom: auto !important; }
+      .more-works-dropdown { top: calc(100% + 0.5rem) !important; bottom: auto !important; right: 0 !important; width: calc(100vw - 2rem) !important; }
+    }
     @media (max-width: 640px) {
       .site-navbar__links { display: none; }
       .site-hamburger { display: flex; }
@@ -219,7 +224,7 @@
   <script defer src="static/js/bulma-slider.js"></script>
   <script defer src="static/js/index.js"></script>
   <script>
-    (function () {
+    document.addEventListener('DOMContentLoaded', function () {
       var btn = document.getElementById('siteHamburger');
       var nav = document.getElementById('siteMobileNav');
       if (!btn || !nav) return;
@@ -245,7 +250,7 @@
       window.addEventListener('scroll', function () {
         nb.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.07)' : 'none';
       }, { passive: true });
-    })();
+    });
   </script>
 
   <!-- Structured Data for Academic Papers -->
