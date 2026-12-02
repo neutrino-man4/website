@@ -46,7 +46,7 @@
     },
     9: {
       title: 'Bridging the Generator Gap: Weight-Space Repair of Neural Networks for Jet Tagging with Fisher Steering',
-      code: '@misc{bal2026bridginggeneratorgap,\n  title         = {Bridging the Generator Gap: Weight-Space Repair of Neural Networks for Jet Tagging with Fisher Steering},\n  author        = {Aritra Bal and Markus Klute and Michael Spannowsky},\n  year          = {2026},\n  eprint        = {2612.00181},\n  archivePrefix = {arXiv},\n  url           = {https://arxiv.org/abs/2612.00181}\n}'
+      code: '@misc{bal2026bridginggeneratorgapweightspace,\n      title={Bridging the generator gap: weight-space repair of neural networks for jet tagging with Fisher steering}, \n      author={Aritra Bal and Markus Klute and Michael Spannowsky},\n      year={2026},\n      eprint={2612.00181},\n      archivePrefix={arXiv},\n      primaryClass={hep-ph},\n      url={https://arxiv.org/abs/2612.00181}, \n}'
     }
 
   };
