@@ -43,6 +43,10 @@
     8: {
       title: 'Higher Order Component Attribution via Learned Surrogates in High Energy Physics',
       code: '@misc{laatu2026higherordercomponentattribution,\n      title={Higher Order Component Attribution via Learned Surrogates in High Energy Physics},\n      author={Lauri Laatu and Aritra Bal and Benedikt Maier and Markus Klute and Michael Spannowsky},\n      year={2026},\n      eprint={2611.08656},\n      archivePrefix={arXiv},\n      primaryClass={cs.LG},\n      url={https://arxiv.org/abs/2611.08656},\n}'
+    },
+    9: {
+      title: 'Bridging the Generator Gap: Weight-Space Repair of Neural Networks for Jet Tagging with Fisher Steering',
+      code: '@misc{bal2026bridginggeneratorgap,\n  title         = {Bridging the Generator Gap: Weight-Space Repair of Neural Networks for Jet Tagging with Fisher Steering},\n  author        = {Aritra Bal and Markus Klute and Michael Spannowsky},\n  year          = {2026},\n  eprint        = {2612.00181},\n  archivePrefix = {arXiv},\n  url           = {https://arxiv.org/abs/2612.00181}\n}'
     }
 
   };
