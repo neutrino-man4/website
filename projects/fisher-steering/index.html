@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="Bridging the Generator Gap: Weight-Space Repair of Neural Networks for Jet Tagging with Fisher Steering">
+  <meta name="description" content="Weight-space repair uses the Fisher information matrix of a network in parameter space to locate the layers most sensitive to a change of generator (Fisher scouting) and identify the directions along which to adjust their weights (Fisher steering).">
+  <meta name="keywords" content="jets, quark-gluon tagging, MC event generators, machine learning, Fisher steering, weight space, domain adaptation, Herwig, Pythia, ParticleNet">
+  <meta name="author" content="Aritra Bal, Markus Klute, Michael Spannowsky">
+  <meta name="robots" content="index, follow">
+  <meta name="language" content="English">
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Aritra Bal et al.">
+  <meta property="og:title" content="Fisher Steering">
+  <meta property="og:description" content="Weight-space repair of neural networks for jet tagging with Fisher steering.">
+  <meta property="og:url" content="https://www.itp.kit.edu/~abal/projects/fisher-steering/">
+  <meta property="og:image" content="https://www.itp.kit.edu/~abal/projects/fisher-steering/static/fisher-steering/R_vs_K_N10e4_ParticleNet_Herwig_to_Pythia.png">
+  <meta property="og:image:alt" content="Fisher Steering">
+  <meta property="article:published_time" content="2026-11-30T00:00:00.000Z">
+  <meta property="article:author" content="Aritra Bal">
+  <meta property="article:section" content="Research">
+  <meta property="article:tag" content="quark-gluon tagging">
+  <meta property="article:tag" content="Fisher information">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Fisher Steering">
+  <meta name="twitter:description" content="Weight-space repair of neural networks for jet tagging with Fisher steering.">
+  <meta name="twitter:image" content="https://www.itp.kit.edu/~abal/projects/fisher-steering/static/fisher-steering/R_vs_K_N10e4_ParticleNet_Herwig_to_Pythia.png">
+  <meta name="twitter:image:alt" content="Fisher Steering">
+
+  <!-- Academic/Research Specific -->
+  <meta name="citation_title" content="Bridging the generator gap: weight-space repair of neural networks for jet tagging with Fisher steering">
+  <meta name="citation_author" content="Bal, Aritra">
+  <meta name="citation_author" content="Klute, Markus">
+  <meta name="citation_author" content="Spannowsky, Michael">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2612.00181">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.00181">
+
+  <!-- Additional SEO -->
+  <meta name="theme-color" content="#2563eb">
+  <meta name="msapplication-TileColor" content="#2563eb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Preconnect for performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ajax.googleapis.com">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+
+  <title>Fisher Steering</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../../icons/etp_logo_color_de.png">
+
+  <!-- Critical CSS - Load synchronously -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <!-- Non-critical CSS - Load asynchronously -->
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.3/dist/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bulma-slider@2.0.4/dist/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+  <!-- Fallback for browsers that don't support preload -->
+  <noscript>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.3/dist/css/bulma-carousel.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-slider@2.0.4/dist/css/bulma-slider.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  </noscript>
+
+  <!-- Fonts - Optimized loading -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Site navbar styles -->
+  <style>
+    .site-navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      background: rgba(245, 243, 239, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(122, 158, 126, 0.18);
+      z-index: 10000;
+      gap: 1rem;
+    }
+    .site-navbar__brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .site-navbar__name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #1c1e1b;
+      line-height: 1.15;
+    }
+    .site-navbar__title {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #8a8d88;
+    }
+    .site-navbar__links {
+      display: flex;
+      gap: 2.4rem;
+      align-items: center;
+      margin: 0 auto;
+    }
+    .site-nav-link {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4a4d48;
+      position: relative;
+      transition: color 0.28s ease;
+      text-decoration: none;
+    }
+    .site-nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -3px;
+      width: 0; height: 1.5px;
+      background: #4d7a52;
+      transition: width 0.28s ease;
+    }
+    .site-nav-link:hover { color: #4d7a52; }
+    .site-nav-link:hover::after { width: 100%; }
+    .site-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .site-hamburger span {
+      display: block;
+      width: 24px; height: 1.5px;
+      background: #1c1e1b;
+      transition: 0.28s ease;
+    }
+    .site-mobile-nav {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: 72px; left: 0; right: 0;
+      background: #f5f3ef;
+      border-bottom: 1px solid #ece9e3;
+      z-index: 9999;
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.35s ease;
+    }
+    .site-mobile-nav.open { max-height: 260px; }
+    .site-mobile-nav .site-nav-link {
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #ece9e3;
+      font-size: 0.88rem;
+      display: block;
+    }
+    #main-content { margin-top: 72px; }
+    .more-works-container { top: calc(72px + 1rem) !important; }
+    /* Phones: keep the More Works dropdown below the button instead of above it, behind the navbar */
+    @media (max-width: 768px) {
+      .more-works-container { bottom: auto !important; }
+      .more-works-dropdown { top: calc(100% + 0.5rem) !important; bottom: auto !important; right: 0 !important; width: calc(100vw - 2rem) !important; }
+    }
+    @media (max-width: 640px) {
+      .site-navbar__links { display: none; }
+      .site-hamburger { display: flex; }
+      .site-mobile-nav { display: flex; }
+      .site-navbar__title { display: none; }
+    }
+  </style>
+
+  <!-- MathJax for equation rendering -->
+  <script>
+    MathJax = {
+      tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']],
+        tags: 'none'
+      },
+      options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+
+  <!-- Defer non-critical JavaScript -->
+  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/js/all.min.js"></script>
+  <script defer src="static/js/bulma-carousel.js"></script>
+  <script defer src="static/js/bulma-slider.js"></script>
+  <script defer src="static/js/index.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var btn = document.getElementById('siteHamburger');
+      var nav = document.getElementById('siteMobileNav');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        btn.setAttribute('aria-expanded', open);
+        var spans = btn.querySelectorAll('span');
+        if (open) {
+          spans[0].style.cssText = 'transform:translateY(6.5px) rotate(45deg)';
+          spans[1].style.cssText = 'opacity:0;transform:scaleX(0)';
+          spans[2].style.cssText = 'transform:translateY(-6.5px) rotate(-45deg)';
+        } else {
+          spans.forEach(function (s) { s.style.cssText = ''; });
+        }
+      });
+      document.addEventListener('click', function (e) {
+        if (!btn.contains(e.target) && !nav.contains(e.target)) {
+          nav.classList.remove('open');
+          btn.querySelectorAll('span').forEach(function (s) { s.style.cssText = ''; });
+        }
+      });
+      var nb = document.querySelector('.site-navbar');
+      window.addEventListener('scroll', function () {
+        nb.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.07)' : 'none';
+      }, { passive: true });
+    });
+  </script>
+
+  <!-- Structured Data for Academic Papers -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ScholarlyArticle",
+    "headline": "Bridging the generator gap: weight-space repair of neural networks for jet tagging with Fisher steering",
+    "description": "Weight-space repair uses the Fisher information matrix of a network in parameter space to locate the layers most sensitive to a change of generator (Fisher scouting) and identify the directions along which to adjust their weights (Fisher steering).",
+    "author": [
+      {"@type": "Person", "name": "Aritra Bal",
+       "affiliation": {"@type": "Organization", "name": "Karlsruhe Institute of Technology"}},
+      {"@type": "Person", "name": "Markus Klute",
+       "affiliation": {"@type": "Organization", "name": "Karlsruhe Institute of Technology"}},
+      {"@type": "Person", "name": "Michael Spannowsky",
+       "affiliation": {"@type": "Organization", "name": "Karlsruhe Institute of Technology"}}
+    ],
+    "datePublished": "2026-11-30",
+    "identifier": [
+      {"@type": "PropertyValue", "propertyID": "arXiv", "value": "2612.00181"}
+    ],
+    "keywords": ["jets", "quark-gluon tagging", "MC event generators", "machine learning", "Fisher steering", "weight space", "domain adaptation"],
+    "isAccessibleForFree": true
+  }
+  </script>
+
+  <style>
+    .affiliation-block {
+      font-size: 0.85em;
+      color: #555;
+      margin-top: 0.6rem;
+      line-height: 1.8;
+    }
+    .affiliation-block sup {
+      font-weight: 600;
+      color: #4d7a52;
+    }
+    .results-table th {
+      background-color: #f5f5f5;
+      font-weight: 600;
+    }
+    .results-table td, .results-table th {
+      vertical-align: middle;
+      text-align: center;
+    }
+    .results-table td:first-child, .results-table th:first-child {
+      text-align: left;
+    }
+    .figure-caption {
+      font-size: 0.85em;
+      color: #666;
+      text-align: center;
+      margin-top: 0.6rem;
+      line-height: 1.5;
+    }
+    .math-section .content p {
+      margin-bottom: 0.8rem;
+    }
+    .eq-block {
+      margin: 1.2rem 0;
+      overflow-x: auto;
+    }
+    @media screen and (max-width: 640px) {
+      .eq-block mjx-container[display="true"] { font-size: 72% !important; }
+    }
+    .hero.math-section > .container {
+      width: 100%;
+      min-width: 0;
+    }
+    mjx-container[display="true"] {
+      overflow-x: visible !important;
+    }
+    .correspondence {
+      font-size: 0.82em;
+      color: #777;
+      margin-top: 0.5rem;
+    }
+    .tt {
+      font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+      font-size: 0.92em;
+    }
+    .gen-label {
+      font-variant: small-caps;
+      letter-spacing: 0.02em;
+    }
+    .highlight-row td {
+      background-color: #edf2ee !important;
+      font-weight: 500;
+    }
+    .paper-figure {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ───────────────────── NAVBAR ───────────────────── -->
+  <header class="site-navbar">
+    <div class="site-navbar__brand">
+      <span class="site-navbar__name">Dr. Aritra Bal, PhD</span>
+      <span class="site-navbar__title">Particle Physicist &amp; ML Researcher</span>
+    </div>
+    <nav class="site-navbar__links">
+      <a href="../../index.html"        class="site-nav-link">Home</a>
+      <a href="../../about.html"        class="site-nav-link">About Me</a>
+      <a href="../../research.html"     class="site-nav-link">Research</a>
+      <a href="../../publications.html" class="site-nav-link">Publications</a>
+    </nav>
+    <button class="site-hamburger" id="siteHamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile nav drawer -->
+  <div class="site-mobile-nav" id="siteMobileNav">
+    <a href="../../index.html"        class="site-nav-link">Home</a>
+    <a href="../../about.html"        class="site-nav-link">About Me</a>
+    <a href="../../research.html"     class="site-nav-link">Research</a>
+    <a href="../../publications.html" class="site-nav-link">Publications</a>
+  </div>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- More Works Dropdown -->
+  <div class="more-works-container">
+    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
+      <i class="fas fa-flask"></i>
+      More Works
+      <i class="fas fa-chevron-down dropdown-arrow"></i>
+    </button>
+    <div class="more-works-dropdown" id="moreWorksDropdown">
+      <div class="dropdown-header">
+        <h4>More Works from Our Lab</h4>
+        <button class="close-btn" onclick="toggleMoreWorks()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="works-list">
+        <a href="https://www.itp.kit.edu/~abal/projects/quiver/" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>QUIVER</h5>
+            <p>Quantum-informed views for enhanced representations in large machine learning models.</p>
+            <span class="work-venue">ICML 2026 AI4Physics Workshop</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+        <a href="https://www.itp.kit.edu/~abal/projects/1P1Q/" class="work-item" target="_blank">
+          <div class="work-info">
+            <h5>One Particle &ndash; One Qubit</h5>
+            <p>Particle physics data encoding for quantum machine learning using the 1P1Q scheme.</p>
+            <span class="work-venue">Physical Review D, 2025</span>
+          </div>
+          <i class="fas fa-external-link-alt"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+
+  <!-- ===== HERO / TITLE ===== -->
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+
+            <h1 class="title is-1 publication-title">
+              Bridging the Generator Gap: Weight-Space Repair of Neural Networks
+              for Jet Tagging with Fisher Steering
+            </h1>
+
+            <div class="is-size-5 publication-authors">
+              <span class="author-block">
+                <a href="https://www.itp.kit.edu/~abal/" target="_blank">Aritra Bal</a><sup>1,2</sup>,&nbsp;</span>
+              <span class="author-block">
+                <a href="https://www.etp.kit.edu/~klute/" target="_blank">Markus Klute</a><sup>3</sup>,&nbsp;</span>
+              <span class="author-block">
+                <a href="https://www.itp.kit.edu/~mspannow/" target="_blank">Michael Spannowsky</a><sup>1,2</sup>
+              </span>
+            </div>
+
+            <div class="affiliation-block">
+              <sup>1</sup>Institute for Theoretical Physics (ITP), KIT, Karlsruhe, DE &nbsp;&nbsp;
+              <sup>2</sup>Institute for Quantum Materials and Technologies (IQMT), KIT, Karlsruhe, DE<br>
+              <sup>3</sup>Institute of Experimental Particle Physics (ETP), KIT, Karlsruhe, DE
+            </div>
+
+            <p class="correspondence">
+              <em>Preprint, arXiv:2612.00181 [hep-ph] &nbsp;&middot;&nbsp;
+              Correspondence: <a href="mailto:aritra.bal@kit.edu">aritra.bal@kit.edu</a></em>
+            </p>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/pdf/2612.00181" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
+                    <span>Paper</span>
+                  </a>
+                </span>
+
+                <span class="link-block">
+                  <a href="https://arxiv.org/abs/2612.00181" target="_blank"
+                     class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon"><i class="ai ai-arxiv"></i></span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== ABSTRACT ===== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              At the Large Hadron Collider, the separation of quark-enriched signals, such as
+              those produced by vector boson fusion, from gluon-rich QCD backgrounds is important
+              for many analyses. Machine learning taggers for this task are typically trained on
+              simulated samples from Monte-Carlo event generators, which often differ in how they
+              model quark and gluon jets. A neural network trained on one generator can lose
+              discrimination power on another, reducing the gluon rejection at a given quark
+              efficiency and contributing to the systematic uncertainty of analyses that use the
+              tagger.
+            </p>
+            <p>
+              We introduce <em>weight-space repair</em>, a technique in which we use the Fisher
+              information matrix of the network in parameter space, to locate the layers most
+              sensitive to a change of generator (<strong>Fisher scouting</strong>) and identify
+              the directions along which to adjust their weights (<strong>Fisher steering</strong>).
+              The correction is a linear combination of these directions, with coefficients fitted
+              on labelled target jets. We test the method on a convolutional neural network and the
+              <span class="tt">ParticleNet</span> architecture. For <span class="tt">ParticleNet</span>, we show that five
+              directions recover most of the gain in discrimination obtained by finetuning tens of
+              thousands of weights on the same jets, for transfers in either direction between
+              <span class="gen-label">Herwig</span> and <span class="gen-label">Pythia</span>.
+              The convolutional network also approaches its finetuning benchmark with a larger set
+              of steering directions. The method can in principle adapt differentiable classifiers
+              to new input distributions well beyond particle physics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== GENERATOR GAP ===== -->
+  <section class="section math-section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">The Generator Gap</h2>
+
+      <div class="content has-text-justified">
+        <p>
+          For quark-gluon discrimination, where labels are not available in data, taggers are
+          trained on simulated jets with known labels. The two event generators
+          <span class="gen-label">Herwig</span> and <span class="gen-label">Pythia</span> have been
+          observed to produce similar-looking quark jets but disagree on gluon jets, and a tagger
+          trained with one generator therefore performs differently on jets from another.
+          For a CNN acting on jet images, it has been previously observed that
+        </p>
+        <div class="eq-block">
+          \[
+            A_{P\to H} \simeq A_{H\to H} < A_{H\to P} < A_{P\to P}, \tag{1}
+          \]
+        </div>
+        <p>
+          where \(A_{X\to Y}\) is the AUC score of the tagger trained on samples from generator
+          \(X\), applied to samples from generator \(Y\). For <span class="tt">ParticleNet</span>, the gap
+          in generator-specific performance is present in both directions:
+          \(A_{P\to H} < A_{H\to H}\) and \(A_{H\to P} < A_{P\to P}\), whereas only the second
+          inequality holds true for the CNN.
+        </p>
+      </div>
+
+      <div class="columns is-centered" style="margin-top: 1.2rem; margin-bottom: 0.5rem;">
+        <div class="column is-half">
+          <img src="static/fisher-steering/ROC_CNN.png" class="paper-figure"
+               alt="ROC curves of the CNN trained and evaluated on Pythia and Herwig jets">
+        </div>
+        <div class="column is-half">
+          <img src="static/fisher-steering/ROC_ParticleNet.png" class="paper-figure"
+               alt="ROC curves of ParticleNet trained and evaluated on Pythia and Herwig jets">
+        </div>
+      </div>
+      <p class="figure-caption">
+        <strong>Figure 1:</strong> Gluon jet rejection \(1-\epsilon_G\) against quark jet efficiency
+        for the CNN (left) and <span class="tt">ParticleNet</span> (right), trained on
+        <span class="gen-label">Pythia</span> (blue) and on <span class="gen-label">Herwig</span>
+        (orange), and evaluated on \(3\times10^{5}\) <span class="gen-label">Pythia</span> (solid)
+        and <span class="gen-label">Herwig</span> (dashed) test jets. Each network is trained 5 times
+        using independent random seeds.
+      </p>
+    </div>
+  </section>
+
+
+  <!-- ===== METHOD ===== -->
+  <section class="section hero is-light math-section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Weight-Space Repair</h2>
+
+      <div class="content has-text-justified">
+        <p>
+          Instead of regenerating training samples, changing the training objective or retraining
+          the network, we correct a trained tagger that has learned an undesirable behaviour
+          directly in its weight space, with a targeted modification in only a few layers, along a
+          few directions. The Fisher information matrix is used both to locate the layers in which
+          the generator dependence resides and to calculate the directions along which the weights
+          are to be moved. On \(n_f\) unlabelled target jets,
+        </p>
+        <div class="eq-block">
+          \[
+            F = \frac{1}{n_f}\sum_{i=1}^{n_f} \omega_i\, \nabla_{\boldsymbol{\theta}} z_i\,
+            (\nabla_{\boldsymbol{\theta}} z_i)^{\mathsf{T}}, \qquad \omega_i = p_i(1-p_i), \tag{3}
+          \]
+        </div>
+        <p>
+          where \(z_i\) is the logit of jet \(i\) and \(p_i = \sigma(z_i)\) its predicted quark
+          probability. This quantity measures how strongly a small change of the weights moves
+          the predicted probabilities on target jets, and its evaluation does not require labels.
+        </p>
+
+        <h3 class="title is-4" style="margin-top: 1.8rem;">Fisher scouting</h3>
+        <p>
+          Using a quadratic expansion of the target loss around the calibrated weights
+          \(\boldsymbol{\theta}_c\), Fisher scouting predicts how much the loss would drop if
+          only layer \(l\) were trained. With the labelled gradients \(\boldsymbol{g}^{A}\) and
+          \(\boldsymbol{g}^{B}\) evaluated on two independent halves of the labelled jets, the
+          predicted gain of layer \(l\) is
+        </p>
+        <div class="eq-block">
+          \[
+            \Delta L_l = \tfrac{1}{2}\, \boldsymbol{g}_l^{A\,\mathsf{T}}
+            \left(F_{ll} + \mu\mathbf{I}\right)^{-1} \boldsymbol{g}_l^{B},
+            \qquad f_l = \frac{\Delta L_l}{\Delta L_\mathrm{all}}, \tag{5}
+          \]
+        </div>
+        <p>
+          where \(F_{ll}\) is the diagonal block of \(F\) belonging to layer \(l\) and \(\mu\) a
+          damping term. The layers with the largest change are the ones driving the difference in
+          performance on the target generator. This method is fully numerical and can be
+          calculated using the base tagger without requiring any optimisation. For
+          <span class="tt">ParticleNet</span> on a single A100 GPU, Fisher scouting takes around 7 minutes
+          per run, compared to approximately 110 minutes for a layer-wise scan, a speedup of more
+          than 15x.
+        </p>
+
+        <h3 class="title is-4" style="margin-top: 1.8rem;">Fisher steering</h3>
+        <p>
+          Within the active layers, with \(\Pi\) the projector onto their parameters, the leading
+          eigenvectors of the projected Fisher matrix are the directions in weight space along
+          which a change moves the predictions on target jets the most:
+        </p>
+        <div class="eq-block">
+          \[
+            \Pi F \Pi\, \boldsymbol{v}_k = \lambda_k \boldsymbol{v}_k, \quad
+            \lambda_1 \geq \lambda_2 \geq \dots, \quad \|\boldsymbol{v}_k\| = 1 . \tag{7}
+          \]
+        </div>
+        <p>
+          The source weights are then moved along the first \(K\) kept directions, together with
+          a shift direction \(\boldsymbol{u}_1\) and a scale direction \(\boldsymbol{u}_2\) that
+          only recalibrate the output logit:
+        </p>
+        <div class="eq-block">
+          \[
+            \boldsymbol{\theta}(\boldsymbol{a}, \boldsymbol{c}) = \boldsymbol{\theta}_S
+            + \sum_{k=1}^{K} a_k \boldsymbol{v}_k + c_1 \boldsymbol{u}_1 + c_2 \boldsymbol{u}_2 . \tag{10}
+          \]
+        </div>
+        <p>
+          Only these \(K+2\) coefficients are fitted on the \(N\) labelled target jets, by
+          minimising the binary cross-entropy. Because \(c_1\) and \(c_2\) absorb any affine
+          recalibration, the gains observed by steering using coefficients \(a_k\) come from
+          reordering the jets. The repaired tagger retains its architecture, with the correction
+          being a single vector in weight space, specified by a few coefficients. This can be
+          stored alongside the nominal weights and applied or removed as needed.
+        </p>
+        <p>
+          The recovered fraction of a metric \(m\) compares an adapted tagger on target test jets
+          with its own source-trained network, \(m_S\), and with the mean of the target-trained
+          networks, \(\bar{m}_T\):
+        </p>
+        <div class="eq-block">
+          \[
+            R_m = \frac{m - m_S}{\bar{m}_T - m_S}. \tag{12}
+          \]
+        </div>
+        <p>
+          A value of \(R_m = 0\) means no change, whereas \(R_m = 1\) matches the performance of a
+          network trained on the target generator.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== RESULTS ===== -->
+  <section class="section">
+    <div class="container is-max-desktop">
+      <h2 class="title is-3 has-text-centered">Results</h2>
+
+      <div class="content has-text-justified">
+        <p>
+          Fisher scouting ranks the convolutional blocks of both architectures above the batch
+          normalisation, dense and output layers. Its layer ranking is highly correlated with that
+          obtained by the much more expensive layer-by-layer finetune, with Spearman rank
+          correlations of \(0.92 \pm 0.13\) for the CNN and \(0.90 \pm 0.03\)
+          (\(H\to P\)) and \(0.93 \pm 0.03\) (\(P\to H\)) for <span class="tt">ParticleNet</span>.
+          We limit ourselves to 2 active layers per architecture, chosen by the scouting
+          procedure.
+        </p>
+        <p>
+          For the CNN, steering along random directions leads to negligible recovery across
+          different settings, up to the 45 directions used in this study. Fisher steering, in
+          contrast, matches the active-layer and fully finetuned models within uncertainties with
+          about 10 directions, reaching a plateau at about \(K=30\). For <span class="tt">ParticleNet</span>,
+          Fisher steering with approximately 5 directions helps the model attain performance
+          competitive with the finetuned models, for both sides of the generator gap
+          (\(H\rightleftharpoons P\)).
+        </p>
+      </div>
+
+      <div class="columns is-centered" style="margin-top: 1.2rem; margin-bottom: 0.5rem;">
+        <div class="column is-one-third">
+          <img src="static/fisher-steering/R_vs_K_N10e4_CNN.png" class="paper-figure"
+               alt="Recovered AUC fraction against number of directions K, CNN, Herwig to Pythia">
+        </div>
+        <div class="column is-one-third">
+          <img src="static/fisher-steering/R_vs_K_N10e4_ParticleNet_Herwig_to_Pythia.png" class="paper-figure"
+               alt="Recovered AUC fraction against number of directions K, ParticleNet, Herwig to Pythia">
+        </div>
+        <div class="column is-one-third">
+          <img src="static/fisher-steering/R_vs_K_N10e4_ParticleNet_Pythia_to_Herwig.png" class="paper-figure"
+               alt="Recovered AUC fraction against number of directions K, ParticleNet, Pythia to Herwig">
+        </div>
+      </div>
+      <p class="figure-caption">
+        <strong>Figure 3:</strong> Recovered fraction \(R_{\mathrm{AUC}}\) on the target test set
+        against the number of directions \(K\), for \(N = 10^4\) labelled target jets.
+        Left: CNN, <span class="gen-label">Herwig</span>\(\to\)<span class="gen-label">Pythia</span>;
+        middle: <span class="tt">ParticleNet</span>, <span class="gen-label">Herwig</span>\(\to\)<span class="gen-label">Pythia</span>;
+        right: <span class="tt">ParticleNet</span>, <span class="gen-label">Pythia</span>\(\to\)<span class="gen-label">Herwig</span>.
+      </p>
+
+      <div class="columns is-centered" style="margin-top: 2rem; margin-bottom: 0.5rem;">
+        <div class="column is-one-third">
+          <img src="static/fisher-steering/R_vs_N_K30_CNN.png" class="paper-figure"
+               alt="Recovered AUC fraction against number of labelled target jets N, CNN, Herwig to Pythia">
+        </div>
+        <div class="column is-one-third">
+          <img src="static/fisher-steering/R_vs_N_K5_ParticleNet_Herwig_to_Pythia.png" class="paper-figure"
+               alt="Recovered AUC fraction against number of labelled target jets N, ParticleNet, Herwig to Pythia">
+        </div>
+        <div class="column is-one-third">
+          <img src="static/fisher-steering/R_vs_N_K5_ParticleNet_Pythia_to_Herwig.png" class="paper-figure"
+               alt="Recovered AUC fraction against number of labelled target jets N, ParticleNet, Pythia to Herwig">
+        </div>
+      </div>
+      <p class="figure-caption">
+        <strong>Figure 4:</strong> Recovered fraction \(R_{\mathrm{AUC}}\) on the target test set
+        against the number of labelled target jets \(N\), for Fisher steering and random directions
+        with \(K = 30\) (CNN) and \(K = 5\) (<span class="tt">ParticleNet</span>), and for the finetunes of the
+        active layers and of all layers. Panels as in Figure 3.
+      </p>
+
+      <div class="content has-text-justified" style="margin-top: 2rem;">
+        <p>
+          The generator gap is more pronounced at higher quark jet efficiencies. At
+          \(N = 10^4\), Fisher steering along 5 directions recovers about \(50\%\) of the gap in
+          the gluon rejection factor \(1/\epsilon_G\) at \(\epsilon_Q = 0.7\) for
+          <span class="tt">ParticleNet</span> in the direction
+          <span class="gen-label">Pythia</span>\(\to\)<span class="gen-label">Herwig</span>, and
+          \(39\%\) for <span class="gen-label">Herwig</span>\(\to\)<span class="gen-label">Pythia</span>.
+          This forms a large fraction, about \(77\%\) and \(71\%\) respectively, of what is
+          recovered by finetuning all \(152{,}668\) weights of the network. The random control,
+          at this working point and number of directions, is unable to improve the network above
+          the null.
+        </p>
+      </div>
+
+      <div class="table-container" style="margin-top: 1.2rem; overflow-x: auto;">
+        <table class="table is-bordered is-striped is-hoverable is-fullwidth results-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th><span class="tt">ParticleNet</span><br>\(H\to P\), \(K=5\)</th>
+              <th><span class="tt">ParticleNet</span><br>\(P\to H\), \(K=5\)</th>
+              <th>CNN<br>\(H\to P\), \(K=30\)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td><strong>Fisher steering</strong></td>
+              <td>\(0.39 \pm 0.01\)</td>
+              <td>\(0.50 \pm 0.02\)</td>
+              <td>\(0.13 \pm 0.05\)</td>
+            </tr>
+            <tr>
+              <td>Random directions</td>
+              <td>\(0.03 \pm 0.07\)</td>
+              <td>\(0.00 \pm 0.00\)</td>
+              <td>\(0.00 \pm 0.01\)</td>
+            </tr>
+            <tr>
+              <td>Finetune, active layers</td>
+              <td>\(0.53 \pm 0.02\)</td>
+              <td>\(0.58 \pm 0.05\)</td>
+              <td>\(0.00 \pm 0.21\)</td>
+            </tr>
+            <tr>
+              <td>Finetune, all layers</td>
+              <td>\(0.55 \pm 0.02\)</td>
+              <td>\(0.65 \pm 0.04\)</td>
+              <td>\(0.19 \pm 0.08\)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="figure-caption">
+          <strong>Tables 2&ndash;4:</strong> Recovered fraction \(R_{1/\epsilon_G}^{(\epsilon_Q=0.7)}\)
+          of the gluon rejection \(1/\epsilon_G\) at 70% quark efficiency, at \(N = 10^4\).
+          Active layers: <span class="gen-label">EdgeConv1</span>+<span class="gen-label">EdgeConv2</span>
+          (<span class="tt">ParticleNet</span>) and <span class="gen-label">Conv1</span>+<span class="gen-label">Conv2</span>
+          (CNN). Mean \(\pm\) standard deviation over five seeds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== CONCLUSION ===== -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Conclusion</h2>
+          <div class="content has-text-justified">
+            <p>
+              The novelty of this weight-space repair is the dual role of the Fisher information
+              matrix. Fisher scouting estimates how much changing each layer in isolation would
+              lower the target loss, identifying the most sensitive layers without a
+              layer-by-layer finetune. Fisher steering then constructs the correction as a linear
+              combination of leading Fisher eigendirections, computed in those same layers on
+              unlabelled target samples.
+            </p>
+            <p>
+              For <span class="tt">ParticleNet</span>, five Fisher directions are observed to recover about
+              half of the AUC gap in either direction between <span class="gen-label">Herwig</span>
+              and <span class="gen-label">Pythia</span>, with the coefficients being learnt from
+              about \(10^4\) labelled target jets. At a comparable parameter count, the CNN needs
+              about ten directions to reach its finetuning benchmark within uncertainties,
+              suggesting that the dimension depends on the architecture. A change of event
+              generator is one example of a shift between the training and inference
+              distributions of a classifier, and Fisher-guided weight-space repair can therefore
+              be applied in principle well beyond particle physics.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== BIBTEX ===== -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <div class="bibtex-header">
+        <h2 class="title">BibTeX</h2>
+        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
+          <i class="fas fa-copy"></i>
+          <span class="copy-text">Copy</span>
+        </button>
+      </div>
+      <pre id="bibtex-code"><code>@misc{bal2026bridginggeneratorgapweightspace,
+      title={Bridging the generator gap: weight-space repair of neural networks for jet tagging with Fisher steering}, 
+      author={Aritra Bal and Markus Klute and Michael Spannowsky},
+      year={2026},
+      eprint={2612.00181},
+      archivePrefix={arXiv},
+      primaryClass={hep-ph},
+      url={https://arxiv.org/abs/2612.00181}, 
+}</code></pre>
+    </div>
+  </section>
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+            <p>
+              This page was built using the
+              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>
+              which was adopted from the
+              <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
+              You are free to borrow the source code of this website, we just ask that you
+              link back to this page in the footer.<br>
+              This website is licensed under a
+              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
+                Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  </main>
+</body>
+</html>
