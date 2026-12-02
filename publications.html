@@ -67,10 +67,37 @@
     <!-- ───────────────────── PUBLICATIONS PANEL ───────────────────── -->
     <div id="panel-publications" class="pub-panel" role="tabpanel">
     <ul class="pub-list">
-      <!-- ── 1. Component Attribution ── -->
+      <!-- ── 1. Fisher Steering ── -->
       <li class="pub-card reveal">
         <div class="pub-card__left">
           <span class="pub-card__num">01</span>
+          <span class="pub-card__year">2026</span>
+        </div>
+        <div class="pub-card__body">
+          <div class="pub-card__status-row">
+            <span class="pub-status pub-status--review" data-i18n-html="p9.status">Preprint</span>
+          </div>
+          <h2 class="pub-card__title">Bridging the Generator Gap: Weight-Space Repair of Neural Networks for Jet Tagging with Fisher Steering</h2>
+          <p class="pub-card__authors"><strong>Aritra Bal</strong>, Markus Klute, Michael Spannowsky</p>
+          <div class="pub-card__abstract-wrap">
+            <p class="pub-card__abstract" data-i18n="p9.abstract">At the Large Hadron Collider, the separation of quark-enriched signals, such as those produced by vector boson fusion, from gluon-rich QCD backgrounds is important for many analyses. Machine learning taggers for this task are typically trained on simulated samples from Monte-Carlo event generators, which often differ in how they model quark and gluon jets. A neural network trained on one generator can lose discrimination power on another, reducing the gluon rejection at a given quark efficiency and contributing to the systematic uncertainty of analyses that use the tagger. We introduce weight-space repair, a technique in which we use the Fisher information matrix of the network in parameter space, to locate the layers most sensitive to a change of generator (Fisher scouting) and identify the directions along which to adjust their weights (Fisher steering). The correction is a linear combination of these directions, with coefficients fitted on labelled target jets. We test the method on a convolutional neural network and the ParticleNet architecture. For ParticleNet, we show that five directions recover most of the gain in discrimination obtained by finetuning tens of thousands of weights on the same jets, for transfers in either direction between Herwig and Pythia. The convolutional network also approaches its finetuning benchmark with a larger set of steering directions. The method can in principle adapt differentiable classifiers to new input distributions well beyond particle physics.</p>
+            <button class="pub-abstract-toggle" aria-expanded="false">
+              <span data-i18n="pub.abstract.show">Show abstract</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+          <div class="pub-card__links">
+            <a href="https://arxiv.org/abs/2612.00181" target="_blank" rel="noopener" class="pub-link pub-link--arxiv">arXiv</a>
+            <a href="https://arxiv.org/pdf/2612.00181" target="_blank" rel="noopener" class="pub-link pub-link--pdf">PDF</a>
+            <a href="https://www.itp.kit.edu/~abal/projects/fisher-steering/" target="_blank" rel="noopener" class="pub-link pub-link--website">Website</a>
+            <button class="pub-link pub-link--bibtex" data-bibtex="9">BibTeX</button>
+          </div>
+        </div>
+      </li>
+      <!-- ── 2. Component Attribution ── -->
+      <li class="pub-card reveal">
+        <div class="pub-card__left">
+          <span class="pub-card__num">02</span>
           <span class="pub-card__year">2026</span>
         </div>
         <div class="pub-card__body">
@@ -95,10 +122,10 @@
         </div>
       </li>
 
-      <!-- ── 2. QUIVER ── -->
+      <!-- ── 3. QUIVER ── -->
       <li class="pub-card reveal">
         <div class="pub-card__left">
-          <span class="pub-card__num">02</span>
+          <span class="pub-card__num">03</span>
           <span class="pub-card__year">2026</span>
         </div>
         <div class="pub-card__body">
@@ -125,10 +152,10 @@
         </div>
       </li>
 
-      <!-- ── 3. Triality ── -->
+      <!-- ── 4. Triality ── -->
       <li class="pub-card reveal">
         <div class="pub-card__left">
-          <span class="pub-card__num">03</span>
+          <span class="pub-card__num">04</span>
           <span class="pub-card__year">2026</span>
         </div>
         <div class="pub-card__body">
@@ -151,10 +178,10 @@
           </div>
         </div>
       </li>
-            <!-- ── 4. CMS Note ── -->
+            <!-- ── 5. CMS Note ── -->
       <li class="pub-card reveal">
         <div class="pub-card__left">
-          <span class="pub-card__num">04</span>
+          <span class="pub-card__num">05</span>
           <span class="pub-card__year">2026</span>
         </div>
         <div class="pub-card__body">
@@ -179,10 +206,10 @@
         </div>
       </li>
 
-      <!-- ── 5. QINNs ── -->
+      <!-- ── 6. QINNs ── -->
       <li class="pub-card reveal">
         <div class="pub-card__left">
-          <span class="pub-card__num">05</span>
+          <span class="pub-card__num">06</span>
           <span class="pub-card__year">2025</span>
         </div>
         <div class="pub-card__body">
@@ -207,10 +234,10 @@
         </div>
       </li>
 
-      <!-- ── 6. 1P1Q ── -->
+      <!-- ── 7. 1P1Q ── -->
       <li class="pub-card reveal">
         <div class="pub-card__left">
-          <span class="pub-card__num">06</span>
+          <span class="pub-card__num">07</span>
           <span class="pub-card__year">2025</span>
         </div>
         <div class="pub-card__body">
@@ -236,10 +263,10 @@
         </div>
       </li>
 
-      <!-- ── 7. CMS Dijet ── -->
+      <!-- ── 8. CMS Dijet ── -->
       <li class="pub-card reveal">
         <div class="pub-card__left">
-          <span class="pub-card__num">07</span>
+          <span class="pub-card__num">08</span>
           <span class="pub-card__year">2025</span>
         </div>
         <div class="pub-card__body">
@@ -264,10 +291,10 @@
         </div>
       </li>
 
-      <!-- ── 8. DistillNet ── -->
+      <!-- ── 9. DistillNet ── -->
       <li class="pub-card reveal">
         <div class="pub-card__left">
-          <span class="pub-card__num">08</span>
+          <span class="pub-card__num">09</span>
           <span class="pub-card__year">2024</span>
         </div>
         <div class="pub-card__body">
