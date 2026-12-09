@@ -176,7 +176,7 @@ img { display: block; max-width: 100%; }
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   line-height: 1;
 }
 
@@ -384,7 +384,7 @@ img { display: block; max-width: 100%; }
   gap: var(--space-2);
   font-size: 0.8125rem;
   font-weight: 400;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--ink-muted);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius);
@@ -419,7 +419,7 @@ img { display: block; max-width: 100%; }
 .footer__copy {
   font-size: 0.8125rem;
   color: var(--ink-faint);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
 }
 
 /* Right-hand footer group (plots hint + copyright) */
@@ -433,7 +433,7 @@ img { display: block; max-width: 100%; }
 .footer__plots-hint {
   font-size: 0.8125rem;
   color: var(--ink-faint);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
 }
 
 .footer__plots-link {
