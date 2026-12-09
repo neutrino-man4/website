@@ -78,3 +78,6 @@ moved.html
 
 # Talk slide builds (deployed from their own repos)
 talks/
+
+# Design audit notes
+recommendations.MD
