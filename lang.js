@@ -17,9 +17,9 @@
     en: {
       /* Navbar — shared */
       'navbar.name':      'Dr. Aritra Bal, PhD',
-      'navbar.title':     'Particle Physicist & ML Researcher',
+      'navbar.title':     'Particle physicist & ML researcher',
       'nav.home':         'Home',
-      'nav.about':        'About Me',
+      'nav.about':        'About me',
       'nav.research':     'Research',
       'nav.publications': 'Publications',
       'nav.projects':     'Projects',
@@ -30,10 +30,10 @@
       /* ── index.html ───────────────────────────────────── */
       'hero.heading': 'I am\u00a0Aritra,<br/>a physicist at the<br/><em>Karlsruhe Institute<br/>of Technology.</em>',
       'hero.sub':     'I work at the intersection of fundamental physics and AI, developing novel methods in the search for new physics at high energy colliders, using machine learning and quantum computing.',
-      'hero.btn':     'Find Out More',
+      'hero.btn':     'Find out more',
 
       /* ── about.html ───────────────────────────────────── */
-      'section.about': 'About Me',
+      'section.about': 'About me',
       'about.intro':   'I work at the boundary of high energy particle physics and machine learning, both classical and quantum. These techniques help us analyze high-dimensional data recorded at particle colliders, and gain insights into the nature of matter. Whether or not quantum computing, or quantum-informed classical methods can give us any advantage over existing classical techniques, is a question that I try to answer with my work. Below is a brief timeline of my career so far.',
 
       'tl1.date':  '2025 \u2014 Present',
