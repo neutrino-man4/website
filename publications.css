@@ -61,7 +61,7 @@
   font-family: var(--font-sans);
   font-size: 0.9375rem;
   font-weight: 500;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.01em;
   color: var(--ink-faint);
   padding: var(--space-2) var(--space-4) var(--space-3);
   transition: color var(--transition), border-color var(--transition);
@@ -191,7 +191,7 @@
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   padding: var(--space-1) var(--space-3);
   border-radius: 20px;
 }
@@ -286,7 +286,7 @@
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.01em;
   color: var(--accent-ink);
   padding: 0;
   transition: color var(--transition);
