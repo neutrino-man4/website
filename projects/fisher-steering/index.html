@@ -78,7 +78,7 @@
   </noscript>
 
   <!-- Fonts - Optimized loading -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 
   <!-- Site navbar styles -->
   <style>
@@ -105,14 +105,14 @@
     .site-navbar__name {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 1.25rem;
-      font-weight: 600;
+      font-weight: 500;
       letter-spacing: 0.01em;
       color: #1c1e1b;
       line-height: 1.15;
     }
     .site-navbar__title {
       font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 0.68rem;
+      font-size: 0.75rem;
       font-weight: 400;
       letter-spacing: 0.01em;
       color: #666963;
@@ -125,7 +125,7 @@
     }
     .site-nav-link {
       font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.875rem;
       font-weight: 500;
       letter-spacing: 0.01em;
       color: #4a4d48;
@@ -175,7 +175,7 @@
     .site-mobile-nav .site-nav-link {
       padding: 1rem 2rem;
       border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      font-size: 0.88rem;
+      font-size: 1rem;
       display: block;
     }
     #main-content { margin-top: 72px; }
@@ -274,12 +274,12 @@
       line-height: 1.8;
     }
     .affiliation-block sup {
-      font-weight: 600;
+      font-weight: 500;
       color: #456e4a;
     }
     .results-table th {
       background-color: #ece9e3;
-      font-weight: 600;
+      font-weight: 500;
     }
     .results-table td, .results-table th {
       vertical-align: middle;
@@ -312,14 +312,17 @@
     mjx-container[display="true"] {
       overflow-x: visible !important;
     }
+    .correspondence em { font-style: normal; }
     .correspondence {
       font-size: 0.82em;
       color: #666963;
       margin-top: 0.5rem;
+      font-family: var(--font-mono);
     }
     .tt {
-      font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 0.92em;
+      font-weight: 400;
     }
     .gen-label {
       font-variant: small-caps;
