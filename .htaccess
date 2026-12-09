@@ -1,5 +1,5 @@
 # Block sensitive files
-<FilesMatch "\.(env|git|gitignore|log|htpasswd|claude)$">
+<FilesMatch "\.(env|git|gitignore|log|htpasswd|claude|[mM][dD])$">
   Require all denied
 </FilesMatch>
 
