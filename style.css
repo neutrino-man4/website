@@ -33,6 +33,7 @@ body {
   font-family: var(--font-sans);
   background: var(--cream);
   color: var(--ink);
+  font-variant-numeric: lining-nums;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
