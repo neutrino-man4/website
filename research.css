@@ -13,7 +13,7 @@
 
 /* ─── Page header ────────────────────────────────────────── */
 .research-header {
-  margin-bottom: clamp(3rem, 7vw, 5.5rem);
+  margin-bottom: var(--space-16);
 }
 
 .research-header__heading {
@@ -46,7 +46,11 @@
   grid-template-columns: 3fr 2fr;   /* text gets 60%, carousel 40% */
   gap: clamp(2rem, 4vw, 4rem);
   align-items: center;
-  padding: clamp(3rem, 6vw, 5rem) 0;
+  padding: var(--space-10) 0;
+}
+
+.topics > .topic:first-of-type {
+  padding-top: 0;
 }
 
 /* Alternate layout — carousel on left, text on right */
@@ -114,7 +118,7 @@
   color: var(--accent);
   background: rgba(77, 122, 82, 0.08);
   border: 1px solid rgba(77, 122, 82, 0.22);
-  padding: 0.28rem 0.7rem;
+  padding: var(--space-1) var(--space-3);
   border-radius: 20px;
   white-space: nowrap;
 }
