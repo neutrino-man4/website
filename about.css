@@ -36,12 +36,6 @@
   margin-bottom: 1.4rem;
 }
 
-.about-header__heading em {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--accent-ink);
-}
-
 .about-header__intro {
   font-size: 1.0625rem;
   font-weight: 400;
@@ -144,12 +138,6 @@
   font-weight: 500;
   color: var(--ink);
   line-height: 1.25;
-}
-
-.timeline__role em {
-  font-style: italic;
-  font-weight: 400;
-  color: var(--accent-ink);
 }
 
 .timeline__place {
