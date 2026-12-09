@@ -93,6 +93,7 @@
   font-weight: 400;
   letter-spacing: 0.05em;
   color: var(--ink-faint);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* ─── Talk card: invited marker ──────────────────────────── */
@@ -166,6 +167,7 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   color: var(--ink-faint);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* Right column — all content */
@@ -173,6 +175,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 /* Status row */
@@ -184,15 +187,12 @@
 }
 
 .pub-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+  display: inline-block;
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   padding: 0.22rem 0.7rem;
   border-radius: 20px;
-  white-space: nowrap;
 }
 
 .pub-status em { font-style: italic; font-weight: 400; }
@@ -215,7 +215,14 @@
   border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-/* Conference/presentation chips inside status */
+/* Talks where the paper was presented, next to the status badge */
+.pub-talks {
+  align-self: center;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+/* Conference/presentation links */
 .status-link {
   color: inherit;
   text-decoration: underline;
