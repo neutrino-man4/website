@@ -381,7 +381,7 @@ img { display: block; max-width: 100%; }
 .footer__icon-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--space-2);
   font-size: 0.78rem;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -399,16 +399,14 @@ img { display: block; max-width: 100%; }
 .footer__icon {
   width: 16px;
   height: 16px;
-  opacity: 0.7;
-  transition: opacity var(--transition);
-  /* Tint SVGs to match ink color */
-  filter: invert(20%) sepia(5%) saturate(400%) hue-rotate(80deg);
+  flex-shrink: 0;
+  background-color: currentColor;   /* icon takes the link's text color */
+  -webkit-mask: no-repeat center / contain;
+          mask: no-repeat center / contain;
 }
-
-.footer__icon-link:hover .footer__icon {
-  opacity: 1;
-  filter: invert(35%) sepia(30%) saturate(500%) hue-rotate(85deg);
-}
+.footer__icon--github  { -webkit-mask-image: url("icons/github.svg");  mask-image: url("icons/github.svg"); }
+.footer__icon--scholar { -webkit-mask-image: url("icons/scholar.svg"); mask-image: url("icons/scholar.svg"); }
+.footer__icon--mail    { -webkit-mask-image: url("icons/mail.svg");    mask-image: url("icons/mail.svg"); }
 
 .footer__sep {
   display: inline-block;
@@ -422,15 +420,6 @@ img { display: block; max-width: 100%; }
   font-size: 0.72rem;
   color: var(--ink-faint);
   letter-spacing: 0.03em;
-}
-
-/* INSPIRE-HEP logo — keep natural colours, no SVG tint */
-.footer__inspire-icon {
-  height: 15px;
-  width: auto;
-  border-radius: 2px;
-  filter: none !important;
-  opacity: 1 !important;
 }
 
 /* Right-hand footer group (plots hint + copyright) */
