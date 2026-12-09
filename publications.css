@@ -50,7 +50,6 @@
   display: flex;
   gap: 0;
   border-bottom: 1px solid var(--cream-dark);
-  margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .pub-tab {
@@ -64,7 +63,7 @@
   font-weight: 500;
   letter-spacing: 0.03em;
   color: var(--ink-faint);
-  padding: 0.55rem 1.1rem 0.65rem;
+  padding: var(--space-2) var(--space-4) var(--space-3);
   transition: color var(--transition), border-color var(--transition);
 }
 
@@ -128,11 +127,16 @@
 /* ─── Single card ────────────────────────────────────────── */
 .pub-card {
   display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 0 2rem;
+  grid-template-columns: 56px 1fr;
+  gap: 0 var(--space-8);
   padding: clamp(2rem, 4vw, 3rem) 0;
   border-top: 1px solid var(--cream-dark);
   position: relative;
+}
+
+.pub-card:first-child {
+  border-top: none;
+  padding-top: var(--space-8);
 }
 
 .pub-card:last-child {
@@ -189,7 +193,7 @@
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  padding: 0.22rem 0.7rem;
+  padding: var(--space-1) var(--space-3);
   border-radius: 20px;
 }
 
@@ -316,7 +320,7 @@
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  padding: 0.3rem 0.75rem;
+  padding: var(--space-1) var(--space-3);
   border-radius: 20px;
   border: 1px solid transparent;
   cursor: pointer;
@@ -579,8 +583,8 @@
   }
 
   .pub-card {
-    grid-template-columns: 38px 1fr;
-    gap: 0 1rem;
+    grid-template-columns: 40px 1fr;
+    gap: 0 var(--space-4);
   }
 
   .pub-card__num {
