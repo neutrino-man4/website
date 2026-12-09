@@ -23,6 +23,10 @@
   --nav-h:        72px;
   --radius:       4px;
   --transition:   0.28s ease;
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px;
+  --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px;
 }
 
 /* ─── Reset ─────────────────────────────────────────────── */
@@ -85,7 +89,7 @@ img { display: block; max-width: 100%; }
 
 .navbar__links {
   display: flex;
-  gap: 2.4rem;
+  gap: var(--space-8);
   align-items: center;
 }
 
@@ -140,7 +144,7 @@ img { display: block; max-width: 100%; }
   background: none;
   border: 1px solid rgba(122, 158, 126, 0.28);
   border-radius: 20px;
-  padding: 0.28rem 0.65rem 0.28rem 0.45rem;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
   cursor: pointer;
   color: var(--ink-muted);
   transition: border-color var(--transition), background var(--transition), color var(--transition);
@@ -185,7 +189,8 @@ img { display: block; max-width: 100%; }
 }
 .mobile-nav.open { max-height: 340px; }
 .mobile-nav .nav-link {
-  padding: 1rem 2rem;
+  padding: var(--space-3) var(--space-6);
+  line-height: 20px;
   border-bottom: 1px solid var(--cream-dark);
   font-size: 0.88rem;
 }
@@ -220,7 +225,7 @@ img { display: block; max-width: 100%; }
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.6rem;
+  gap: var(--space-6);
   max-width: 560px;
   animation: slideInLeft 0.75s ease both;
 }
@@ -289,7 +294,8 @@ img { display: block; max-width: 100%; }
   align-items: center;
   gap: 0.6rem;
   width: fit-content;
-  padding: 0.78rem 1.6rem;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-6);
   background: var(--accent);
   color: var(--white);
   font-family: var(--font-sans);
@@ -352,7 +358,7 @@ img { display: block; max-width: 100%; }
 .footer {
   background: var(--cream-dark);
   border-top: 1px solid rgba(122, 158, 126, 0.2);
-  padding: 0.9rem clamp(1.5rem, 5vw, 4rem);
+  padding: var(--space-4) clamp(1.5rem, 5vw, 4rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -376,7 +382,7 @@ img { display: block; max-width: 100%; }
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--ink-muted);
-  padding: 0.3rem 0.5rem;
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius);
   transition: color var(--transition), background var(--transition);
 }
@@ -513,7 +519,7 @@ img { display: block; max-width: 100%; }
   .footer {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.5rem;
+    gap: var(--space-4);
   }
   .footer__links {
     display: grid;
