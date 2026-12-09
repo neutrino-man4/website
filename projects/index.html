@@ -31,7 +31,7 @@
       font-size: 0.72rem;
       font-weight: 500;
       letter-spacing: 0.01em;
-      color: var(--sage-dark);
+      color: var(--accent-ink);
     }
 
     .projects-title {
@@ -61,22 +61,21 @@
     .project-card {
       display: flex;
       flex-direction: column;
-      background: var(--white);
-      border: 1px solid rgba(122, 158, 126, 0.18);
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 6px;
       overflow: hidden;
       transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
     }
 
     .project-card:hover {
-      border-color: rgba(77, 122, 82, 0.35);
-      box-shadow: 0 8px 32px rgba(77, 122, 82, 0.1);
+      border-color: rgba(28, 30, 27, 0.16);
       transform: translateY(-3px);
     }
 
     .project-card__logo-wrap {
       background: var(--cream);
-      border-bottom: 1px solid rgba(122, 158, 126, 0.1);
+      border-bottom: 1px solid var(--line);
       height: 240px;
       overflow: hidden;
     }
@@ -125,7 +124,7 @@
       font-size: 0.68rem;
       font-weight: 500;
       letter-spacing: 0.01em;
-      color: var(--sage-dark);
+      color: var(--accent-ink);
       background: var(--sage-bg);
       border-radius: 3px;
       padding: 0.2rem 0.55rem;
@@ -140,7 +139,7 @@
       font-size: 0.78rem;
       font-weight: 500;
       letter-spacing: 0.01em;
-      color: var(--accent);
+      color: var(--accent-ink);
       transition: gap var(--transition);
     }
 
