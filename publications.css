@@ -18,7 +18,7 @@
   font-size: 1.25rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: var(--sage-dark);
+  color: var(--accent-ink);
   margin-bottom: 1rem;
 }
 
@@ -49,7 +49,7 @@
 .pub-tabs {
   display: flex;
   gap: 0;
-  border-bottom: 1px solid var(--cream-dark);
+  border-bottom: 1px solid var(--line);
 }
 
 .pub-tab {
@@ -99,7 +99,7 @@
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-bottom: -0.35rem;
 }
 
@@ -109,7 +109,7 @@
   font-weight: 400;
   font-style: italic;
   color: var(--ink-faint);
-  border-top: 1px solid var(--cream-dark);
+  border-top: 1px solid var(--line);
   padding-top: clamp(1.5rem, 3vw, 2rem);
   margin-top: 0.5rem;
 }
@@ -130,7 +130,7 @@
   grid-template-columns: 56px 1fr;
   gap: 0 var(--space-8);
   padding: clamp(2rem, 4vw, 3rem) 0;
-  border-top: 1px solid var(--cream-dark);
+  border-top: 1px solid var(--line);
   position: relative;
 }
 
@@ -140,7 +140,7 @@
 }
 
 .pub-card:last-child {
-  border-bottom: 1px solid var(--cream-dark);
+  border-bottom: 1px solid var(--line);
 }
 
 /* Left column — index number + year */
@@ -156,10 +156,9 @@
 .pub-card__num {
   font-family: var(--font-serif);
   font-size: 2.2rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
-  color: var(--cream-dark);
-  -webkit-text-stroke: 1px rgba(122, 158, 126, 0.3);
+  color: var(--ink-faint);
   user-select: none;
   letter-spacing: -0.02em;
 }
@@ -200,21 +199,21 @@
 .pub-status em { font-style: italic; font-weight: 400; }
 
 .pub-status--published {
-  background: rgba(77, 122, 82, 0.1);
-  color: var(--accent);
-  border: 1px solid rgba(77, 122, 82, 0.25);
+  background: var(--sage-bg);
+  color: var(--accent-ink);
+  border: 1px solid var(--line);
 }
 
 .pub-status--review {
-  background: rgba(180, 140, 60, 0.1);
-  color: #8a6820;
-  border: 1px solid rgba(180, 140, 60, 0.25);
+  background: var(--cream-dark);
+  color: var(--ink-muted);
+  border: 1px solid var(--line);
 }
 
 .pub-status--prep {
   background: var(--cream-dark);
   color: var(--ink-faint);
-  border: 1px solid rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--line);
 }
 
 /* Talks where the paper was presented, next to the status badge */
@@ -230,10 +229,9 @@
   text-decoration: underline;
   text-underline-offset: 2px;
   text-decoration-color: currentColor;
-  opacity: 0.75;
-  transition: opacity var(--transition);
+  transition: color var(--transition);
 }
-.status-link:hover { opacity: 1; }
+.status-link:hover { color: var(--accent-ink); }
 
 /* Title */
 .pub-card__title {
@@ -288,12 +286,12 @@
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.05em;
-  color: var(--accent);
+  color: var(--accent-ink);
   padding: 0;
   transition: color var(--transition);
 }
 
-.pub-abstract-toggle:hover { color: var(--sage-dark); }
+.pub-abstract-toggle:hover { color: var(--ink); }
 
 .pub-abstract-toggle svg {
   transition: transform 0.3s ease;
@@ -322,128 +320,21 @@
   letter-spacing: 0.01em;
   padding: var(--space-1) var(--space-3);
   border-radius: 20px;
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--accent-ink);
   cursor: pointer;
   transition: background var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
   text-decoration: none;
 }
 
-.pub-link:hover { transform: translateY(-1px); }
-
-/* Journal/DOI links */
-.pub-link--journal {
-  background: rgba(77, 122, 82, 0.1);
-  color: var(--accent);
-  border-color: rgba(77, 122, 82, 0.28);
-}
-.pub-link--journal:hover {
-  background: var(--accent);
-  color: var(--white);
+.pub-link:hover {
+  transform: translateY(-1px);
+  background: var(--sage-bg);
+  border-color: var(--accent);
 }
 
-/* arXiv */
-.pub-link--arxiv {
-  background: rgba(176, 36, 42, 0.08);
-  color: #b0242a;
-  border-color: rgba(176, 36, 42, 0.25);
-}
-.pub-link--arxiv:hover {
-  background: #b0242a;
-  color: var(--white);
-}
 
-/* CDS */
-.pub-link--cds {
-  background: rgba(0, 100, 160, 0.08);
-  color: #00538a;
-  border-color: rgba(0, 100, 160, 0.22);
-}
-.pub-link--cds:hover {
-  background: #00538a;
-  color: var(--white);
-}
-
-/* INSPIRE */
-.pub-link--inspire {
-  background: rgba(100, 50, 160, 0.08);
-  color: #5e2d9e;
-  border-color: rgba(100, 50, 160, 0.22);
-}
-.pub-link--inspire:hover {
-  background: #5e2d9e;
-  color: var(--white);
-}
-
-/* Conference */
-.pub-link--conf {
-  background: rgba(200, 100, 30, 0.08);
-  color: #b05a10;
-  border-color: rgba(200, 100, 30, 0.22);
-}
-.pub-link--conf:hover {
-  background: #b05a10;
-  color: var(--white);
-}
-
-/* PDF */
-.pub-link--pdf {
-  background: var(--cream-dark);
-  color: var(--ink-muted);
-  border-color: rgba(0,0,0,0.1);
-}
-.pub-link--pdf:hover {
-  background: var(--ink);
-  color: var(--white);
-  border-color: var(--ink);
-}
-
-/* Indico */
-.pub-link--indico {
-  background: rgba(0, 114, 184, 0.08);
-  color: #005f9e;
-  border-color: rgba(0, 114, 184, 0.24);
-}
-.pub-link--indico:hover {
-  background: #005f9e;
-  color: var(--white);
-  border-color: #005f9e;
-}
-
-/* BibTeX */
-.pub-link--bibtex {
-  background: none;
-  color: var(--ink-faint);
-  border-color: rgba(0,0,0,0.15);
-}
-.pub-link--bibtex:hover {
-  background: var(--ink);
-  color: var(--white);
-  border-color: var(--ink);
-}
-
-/* Website */
-.pub-link--website {
-  background: #1a1a1a;
-  color: #ffffff;
-  border-color: #1a1a1a;
-}
-.pub-link--website:hover {
-  background: #3d3d3d;
-  color: #ffffff;
-  border-color: #3d3d3d;
-}
-
-/* GitHub */
-.pub-link--github {
-  background: rgba(80, 93, 112, 0.09);
-  color: #3d4a58;
-  border-color: rgba(80, 93, 112, 0.30);
-}
-.pub-link--github:hover {
-  background: #3d444d;
-  color: var(--white);
-  border-color: #3d444d;
-}
 
 /* ─── Scroll reveal (shared pattern) ────────────────────── */
 .reveal {
@@ -476,7 +367,7 @@
 
 .bibtex-modal__inner {
   background: var(--cream);
-  border: 1px solid rgba(122, 158, 126, 0.2);
+  border: 1px solid var(--line);
   border-radius: 8px;
   width: 100%;
   max-width: 680px;
@@ -494,7 +385,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1.5rem 1.75rem 1rem;
-  border-bottom: 1px solid var(--cream-dark);
+  border-bottom: 1px solid var(--line);
 }
 
 .bibtex-modal__pub-title {
@@ -526,7 +417,7 @@
 
 .bibtex-code {
   background: var(--cream-dark);
-  border: 1px solid rgba(0,0,0,0.06);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.25rem;
   font-family: 'Courier New', 'Lucida Console', monospace;
@@ -562,13 +453,13 @@
   color: var(--white);
   border-color: var(--accent);
 }
-.bibtex-btn--copy:hover { background: var(--sage-dark); border-color: var(--sage-dark); }
-.bibtex-btn--copy.copied { background: var(--sage-dark); }
+.bibtex-btn--copy:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+.bibtex-btn--copy.copied { background: var(--accent-ink); border-color: var(--accent-ink); }
 
 .bibtex-btn--close {
   background: none;
   color: var(--ink-muted);
-  border-color: rgba(0,0,0,0.15);
+  border-color: var(--line);
 }
 .bibtex-btn--close:hover {
   background: var(--ink);
