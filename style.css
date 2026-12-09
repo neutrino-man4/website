@@ -19,6 +19,7 @@
 
   --font-serif:   'Cormorant Garamond', Georgia, serif;
   --font-sans:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, monospace;
 
   --nav-h:        72px;
   --radius:       4px;
@@ -80,14 +81,14 @@ img { display: block; max-width: 100%; }
 .navbar__name {
   font-family: var(--font-serif);
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--ink);
   line-height: 1.15;
 }
 
 .navbar__title {
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--ink-faint);
@@ -101,7 +102,7 @@ img { display: block; max-width: 100%; }
 
 .nav-link {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   color: var(--ink-muted);
@@ -173,7 +174,7 @@ img { display: block; max-width: 100%; }
 
 .lang-code {
   font-family: var(--font-sans);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 1;
@@ -196,9 +197,9 @@ img { display: block; max-width: 100%; }
 .mobile-nav.open { max-height: 340px; }
 .mobile-nav .nav-link {
   padding: var(--space-3) var(--space-6);
-  line-height: 20px;
+  line-height: 24px;
   border-bottom: 1px solid var(--line);
-  font-size: 0.88rem;
+  font-size: 1rem;
 }
 
 /* ─── Hero ───────────────────────────────────────────────── */
@@ -264,33 +265,32 @@ img { display: block; max-width: 100%; }
 }
 
 /* Per-language font assignments */
-.greeting-word[lang="hi"] { font-family: 'Yatra One', serif;        font-size: 2.05rem; }
+.greeting-word[lang="hi"] { font-family: 'Tiro Devanagari Hindi', serif; font-size: 2rem; }
 .greeting-word[lang="bn"] { font-family: 'Tiro Bangla', serif;      font-size: 2rem;    }
 .greeting-word[lang="en"] { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.15rem; font-weight: 400; letter-spacing: 0.035em; }
 .greeting-word[lang="de"] { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 2.15rem; font-weight: 400; letter-spacing: 0.035em; }
 
 .hero__heading {
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
   font-weight: 500;
-  line-height: 1.22;
+  line-height: 1.08;
   color: var(--ink);
   letter-spacing: -0.01em;
 }
 
 .hero__heading em {
-  font-style: italic;
-  font-weight: 400;
+  font-style: normal;
   color: var(--accent-ink);
 }
 
 .hero__sub {
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 1.0625rem;
   font-weight: 400;
-  line-height: 1.75;
+  line-height: 1.65;
   color: var(--ink-muted);
-  max-width: 440px;
+  max-width: 36rem;
   animation: fadeUp 0.9s 0.1s ease both;
 }
 
@@ -305,7 +305,7 @@ img { display: block; max-width: 100%; }
   background: var(--accent);
   color: var(--white);
   font-family: var(--font-sans);
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   letter-spacing: 0.01em;
   border-radius: var(--radius);
@@ -382,7 +382,7 @@ img { display: block; max-width: 100%; }
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   letter-spacing: 0.02em;
   color: var(--ink-muted);
@@ -417,7 +417,7 @@ img { display: block; max-width: 100%; }
 }
 
 .footer__copy {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   color: var(--ink-faint);
   letter-spacing: 0.03em;
 }
@@ -431,7 +431,7 @@ img { display: block; max-width: 100%; }
 }
 
 .footer__plots-hint {
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   color: var(--ink-faint);
   letter-spacing: 0.03em;
 }
@@ -506,7 +506,7 @@ img { display: block; max-width: 100%; }
     min-height: auto;
     padding: 1.5rem 1.2rem 2rem;
   }
-  .hero__heading { font-size: 1.85rem; }
+  .hero__heading { font-size: 2.25rem; letter-spacing: 0; }
   .hero__portrait-wrap { width: 70%; }
 
   .footer {
@@ -523,5 +523,5 @@ img { display: block; max-width: 100%; }
   .footer__sep { display: none; }
   .footer__right { align-items: flex-start; width: 100%; }
   .footer__plots-hint { text-align: center; }
-  .footer__copy { font-size: 0.68rem; }
+  .footer__copy { font-size: 0.75rem; letter-spacing: 0.01em; }
 }
