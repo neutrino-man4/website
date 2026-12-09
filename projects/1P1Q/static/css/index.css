@@ -1,23 +1,20 @@
 /* Modern CSS Variables for consistent theming */
 :root {
   --primary-color: #4d7a52;
-  --primary-hover: #3d6142;
-  --secondary-color: #5a7a5d;
-  --accent-color: #7a9e7e;
+  --primary-hover: #456e4a;
+  --primary-ink: #456e4a;
   --text-primary: #1c1e1b;
   --text-secondary: #4a4d48;
-  --text-light: #8a8d88;
+  --text-light: #666963;
   --background-primary: #f5f3ef;
   --background-secondary: #ece9e3;
   --background-accent: #edf2ee;
-  --border-color: #c8d5c0;
+  --background-card: #fbfaf7;
+  --border-color: rgba(28, 30, 27, 0.08);
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --gradient-primary: linear-gradient(135deg, #7a9e7e 0%, #4d7a52 100%);
-  --gradient-accent: linear-gradient(135deg, #7a9e7e 0%, #4d7a52 100%);
-  --gradient-subtle: linear-gradient(135deg, #edf2ee 0%, #c8d5c0 100%);
   --border-radius: 12px;
   --border-radius-lg: 16px;
   --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -74,7 +71,7 @@ body {
 }
 
 .footer .icon-link:hover {
-    color: var(--primary-color);
+    color: var(--primary-ink);
     transform: translateY(-2px);
 }
 
@@ -163,18 +160,18 @@ body {
 }
 
 .publication-awards {
-    color: #ef4444;
+    color: var(--primary-ink);
     width: fit-content;
     font-weight: 700;
-    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    background: var(--background-accent);
     padding: 0.5rem 1rem;
     border-radius: var(--border-radius);
-    border-left: 4px solid #ef4444;
+    border-left: 4px solid var(--primary-color);
     margin-top: 1rem;
 }
 
 .publication-authors a {
-   color: var(--primary-color) !important;
+   color: var(--primary-ink) !important;
    text-decoration: none;
    font-weight: 600;
    transition: var(--transition);
@@ -188,7 +185,7 @@ body {
     height: 2px;
     bottom: -2px;
     left: 0;
-    background: var(--gradient-accent);
+    background: var(--primary-color);
     transition: var(--transition);
 }
 
@@ -197,7 +194,7 @@ body {
 }
 
 .publication-authors a:hover {
-    color: var(--primary-hover) !important;
+    color: var(--text-primary) !important;
 }
 
 .author-block {
@@ -326,7 +323,7 @@ body {
   transform: translateX(-50%);
   width: 60px;
   height: 3px;
-  background: var(--gradient-accent);
+  background: var(--primary-color);
   border-radius: 2px;
 }
 
@@ -354,13 +351,13 @@ body {
 }
 
 .footer a {
-  color: var(--primary-color);
+  color: var(--primary-ink);
   text-decoration: none;
   transition: var(--transition);
 }
 
 .footer a:hover {
-  color: var(--primary-hover);
+  color: var(--text-primary);
   text-decoration: underline;
 }
 
@@ -749,5 +746,19 @@ a:focus {
   }
 }
 
-
-
+/* Site palette over Bulma defaults */
+a { color: var(--primary-ink); }
+a:hover { color: var(--text-primary); }
+strong { color: inherit; }
+.title { color: var(--text-primary); }
+.content h1, .content h2, .content h3, .content h4, .content h5, .content h6 { color: var(--text-primary); }
+.subtitle { color: var(--text-secondary); }
+.hero.is-light { color: var(--text-secondary); }
+.hero.is-light .title { color: var(--text-primary); }
+.table { background-color: var(--background-card); color: var(--text-primary); }
+.table td, .table th { border-color: var(--border-color); }
+.table thead td, .table thead th { color: var(--text-primary); }
+.table.is-striped tbody tr:not(.is-selected):nth-child(even) { background-color: var(--background-primary); }
+.table.is-hoverable tbody tr:not(.is-selected):hover,
+.table.is-hoverable.is-striped tbody tr:not(.is-selected):hover,
+.table.is-hoverable.is-striped tbody tr:not(.is-selected):nth-child(even):hover { background-color: var(--background-secondary); }
