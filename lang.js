@@ -273,11 +273,16 @@
       if (dateEl && bodyEl) bodyEl.setAttribute('data-date', dateEl.textContent.trim());
     });
 
-    /* Update flag & code on the lang button */
-    var flagEl = document.getElementById('langFlag');
-    var codeEl = document.getElementById('langCode');
-    if (flagEl) flagEl.src = 'icons/' + (l === 'en' ? 'uk' : 'de') + '.svg';
-    if (codeEl) codeEl.textContent = l === 'en' ? 'EN' : 'DE';
+    /* Mark the active side of the EN/DE toggle */
+    var btn = document.getElementById('langBtn');
+    if (btn) {
+      if (!btn.querySelector('.lang-opt')) {
+        btn.innerHTML = '<span class="lang-opt" data-lang="en">EN</span><span class="lang-opt" data-lang="de">DE</span>';
+      }
+      btn.querySelectorAll('.lang-opt').forEach(function (o) {
+        o.classList.toggle('is-active', o.getAttribute('data-lang') === l);
+      });
+    }
 
     /* Update <html lang="…"> for accessibility / SEO */
     document.documentElement.lang = l === 'en' ? 'en' : 'de';
