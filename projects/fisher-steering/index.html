@@ -51,7 +51,6 @@
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
   <title>Fisher Steering</title>
@@ -59,139 +58,11 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../../icons/etp_logo_color_de.png">
 
-  <!-- Critical CSS - Load synchronously -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.3/dist/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bulma-slider@2.0.4/dist/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.3/dist/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-slider@2.0.4/dist/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../static/css/project.css">
 
   <!-- Fonts - Optimized loading -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-
-  <!-- Site navbar styles -->
-  <style>
-    .site-navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
-      background: #f5f3ef;
-      border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      z-index: 10000;
-      gap: 1rem;
-    }
-    .site-navbar__brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-    .site-navbar__name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: #1c1e1b;
-      line-height: 1.15;
-    }
-    .site-navbar__title {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      color: #666963;
-    }
-    .site-navbar__links {
-      display: flex;
-      gap: 2.4rem;
-      align-items: center;
-      margin: 0 auto;
-    }
-    .site-nav-link {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: #4a4d48;
-      position: relative;
-      transition: color 0.28s ease;
-      text-decoration: none;
-    }
-    .site-nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -3px;
-      width: 0; height: 1.5px;
-      background: #4d7a52;
-      transition: width 0.28s ease;
-    }
-    .site-nav-link:hover { color: #456e4a; }
-    .site-nav-link:hover::after { width: 100%; }
-    .site-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-      flex-shrink: 0;
-    }
-    .site-hamburger span {
-      display: block;
-      width: 24px; height: 1.5px;
-      background: #1c1e1b;
-      transition: 0.28s ease;
-    }
-    .site-mobile-nav {
-      display: none;
-      flex-direction: column;
-      position: fixed;
-      top: 72px; left: 0; right: 0;
-      background: #f5f3ef;
-      border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      z-index: 9999;
-      overflow: hidden;
-      max-height: 0;
-      transition: max-height 0.35s ease;
-    }
-    .site-mobile-nav.open { max-height: 260px; }
-    .site-mobile-nav .site-nav-link {
-      padding: 1rem 2rem;
-      border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      font-size: 1rem;
-      display: block;
-    }
-    #main-content { margin-top: 72px; }
-    .more-works-container { top: calc(72px + 1rem) !important; }
-    /* Phones: keep the More Works dropdown below the button instead of above it, behind the navbar */
-    @media (max-width: 768px) {
-      .more-works-container { bottom: auto !important; }
-      .more-works-dropdown { top: calc(100% + 0.5rem) !important; bottom: auto !important; right: 0 !important; width: calc(100vw - 2rem) !important; }
-    }
-    @media (max-width: 640px) {
-      .site-navbar__links { display: none; }
-      .site-hamburger { display: flex; }
-      .site-mobile-nav { display: flex; }
-      .site-navbar__title { display: none; }
-    }
-  </style>
 
   <!-- MathJax for equation rendering -->
   <script>
@@ -205,42 +76,6 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/js/all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.js"></script>
-  <script defer src="static/js/bulma-slider.js"></script>
-  <script defer src="static/js/index.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var btn = document.getElementById('siteHamburger');
-      var nav = document.getElementById('siteMobileNav');
-      if (!btn || !nav) return;
-      btn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open);
-        var spans = btn.querySelectorAll('span');
-        if (open) {
-          spans[0].style.cssText = 'transform:translateY(6.5px) rotate(45deg)';
-          spans[1].style.cssText = 'opacity:0;transform:scaleX(0)';
-          spans[2].style.cssText = 'transform:translateY(-6.5px) rotate(-45deg)';
-        } else {
-          spans.forEach(function (s) { s.style.cssText = ''; });
-        }
-      });
-      document.addEventListener('click', function (e) {
-        if (!btn.contains(e.target) && !nav.contains(e.target)) {
-          nav.classList.remove('open');
-          btn.querySelectorAll('span').forEach(function (s) { s.style.cssText = ''; });
-        }
-      });
-      var nb = document.querySelector('.site-navbar');
-      window.addEventListener('scroll', function () {
-        nb.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.07)' : 'none';
-      }, { passive: true });
-    });
-  </script>
 
   <!-- Structured Data for Academic Papers -->
   <script type="application/ld+json">
@@ -266,234 +101,78 @@
   }
   </script>
 
-  <style>
-    .affiliation-block {
-      font-size: 0.85em;
-      color: #4a4d48;
-      margin-top: 0.6rem;
-      line-height: 1.8;
-    }
-    .affiliation-block sup {
-      font-weight: 500;
-      color: #456e4a;
-    }
-    .results-table th {
-      background-color: #ece9e3;
-      font-weight: 500;
-    }
-    .results-table td, .results-table th {
-      vertical-align: middle;
-      text-align: center;
-    }
-    .results-table td:first-child, .results-table th:first-child {
-      text-align: left;
-    }
-    .figure-caption {
-      font-size: 0.85em;
-      color: #666963;
-      text-align: center;
-      margin-top: 0.6rem;
-      line-height: 1.5;
-    }
-    .math-section .content p {
-      margin-bottom: 0.8rem;
-    }
-    .eq-block {
-      margin: 1.2rem 0;
-      overflow-x: auto;
-    }
-    @media screen and (max-width: 640px) {
-      .eq-block mjx-container[display="true"] { font-size: 72% !important; }
-    }
-    .hero.math-section > .container {
-      width: 100%;
-      min-width: 0;
-    }
-    mjx-container[display="true"] {
-      overflow-x: visible !important;
-    }
-    .correspondence em { font-style: normal; }
-    .correspondence {
-      font-size: 0.82em;
-      color: #666963;
-      margin-top: 0.5rem;
-      font-family: var(--font-mono);
-    }
-    .tt {
-      font-family: var(--font-mono);
-      font-size: 0.92em;
-      font-weight: 400;
-    }
-    .gen-label {
-      font-variant: small-caps;
-      letter-spacing: 0.02em;
-    }
-    .highlight-row td {
-      background-color: #edf2ee !important;
-      font-weight: 500;
-    }
-    .paper-figure {
-      width: 100%;
-      height: auto;
-      border-radius: 6px;
-      display: block;
-    }
-  </style>
 </head>
 <body>
 
   <!-- ───────────────────── NAVBAR ───────────────────── -->
-  <header class="site-navbar">
-    <div class="site-navbar__brand">
-      <span class="site-navbar__name">Dr. Aritra Bal, PhD</span>
-      <span class="site-navbar__title">Particle physicist &amp; ML researcher</span>
+  <header class="navbar">
+    <div class="navbar__brand">
+      <span class="navbar__name" data-i18n="navbar.name">Dr. Aritra Bal, PhD</span>
+      <span class="navbar__title" data-i18n="navbar.title">Particle physicist &amp; ML researcher</span>
     </div>
-    <nav class="site-navbar__links">
-      <a href="../../index.html"        class="site-nav-link">Home</a>
-      <a href="../../about.html"        class="site-nav-link">About me</a>
-      <a href="../../research.html"     class="site-nav-link">Research</a>
-      <a href="../../publications.html" class="site-nav-link">Publications</a>
+    <nav class="navbar__links">
+      <a href="../../index.html"        class="nav-link"  data-i18n="nav.home">Home</a>
+      <a href="../../about.html"        class="nav-link"  data-i18n="nav.about">About me</a>
+      <a href="../../research.html"     class="nav-link"  data-i18n="nav.research">Research</a>
+      <a href="../../publications.html" class="nav-link"  data-i18n="nav.publications">Publications</a>
+      <a href="../index.html"           class="nav-link active" data-i18n="nav.projects">Projects</a>
     </nav>
-    <button class="site-hamburger" id="siteHamburger" aria-label="Toggle menu">
+    <button class="lang-btn" id="langBtn" aria-label="Switch language"><span class="lang-opt is-active" data-lang="en">EN</span><span class="lang-opt" data-lang="de">DE</span></button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
   <!-- Mobile nav drawer -->
-  <div class="site-mobile-nav" id="siteMobileNav">
-    <a href="../../index.html"        class="site-nav-link">Home</a>
-    <a href="../../about.html"        class="site-nav-link">About me</a>
-    <a href="../../research.html"     class="site-nav-link">Research</a>
-    <a href="../../publications.html" class="site-nav-link">Publications</a>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="../../index.html"        class="nav-link"  data-i18n="nav.home">Home</a>
+    <a href="../../about.html"        class="nav-link"  data-i18n="nav.about">About me</a>
+    <a href="../../research.html"     class="nav-link"  data-i18n="nav.research">Research</a>
+    <a href="../../publications.html" class="nav-link"  data-i18n="nav.publications">Publications</a>
+    <a href="../index.html"           class="nav-link active" data-i18n="nav.projects">Projects</a>
   </div>
 
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
+  <main class="project-page">
 
-  <!-- More Works Dropdown -->
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="works-list">
-        <a href="https://www.itp.kit.edu/~abal/projects/quiver/" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>QUIVER</h5>
-            <p>Quantum-informed views for enhanced representations in large machine learning models.</p>
-            <span class="work-venue">ICML 2026 AI4Physics Workshop</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-        <a href="https://www.itp.kit.edu/~abal/projects/1P1Q/" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>One Particle &ndash; One Qubit</h5>
-            <p>Particle physics data encoding for quantum machine learning using the 1P1Q scheme.</p>
-            <span class="work-venue">Physical Review D, 2025</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
-    </div>
-  </div>
+    <!-- ===== TITLE ===== -->
+    <header class="project-header">
 
-  <main id="main-content">
+      <h1 class="project-title">
+        Bridging the Generator Gap: Weight-Space Repair of Neural Networks
+        for Jet Tagging with Fisher Steering
+      </h1>
 
-  <!-- ===== HERO / TITLE ===== -->
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
+      <p class="project-authors">
+        <span class="author"><a href="https://www.itp.kit.edu/~abal/" target="_blank" class="is-self">Aritra Bal</a><sup>1,2</sup>,</span>
+        <span class="author"><a href="https://www.etp.kit.edu/~klute/" target="_blank">Markus Klute</a><sup>3</sup>,</span>
+        <span class="author"><a href="https://www.itp.kit.edu/~mspannow/" target="_blank">Michael Spannowsky</a><sup>1,2</sup></span>
+      </p>
 
-            <h1 class="title is-1 publication-title">
-              Bridging the Generator Gap: Weight-Space Repair of Neural Networks
-              for Jet Tagging with Fisher Steering
-            </h1>
+      <p class="project-affiliations">
+        <sup>1</sup>Institute for Theoretical Physics (ITP), KIT, Karlsruhe, DE &nbsp;&nbsp;
+        <sup>2</sup>Institute for Quantum Materials and Technologies (IQMT), KIT, Karlsruhe, DE<br>
+        <sup>3</sup>Institute of Experimental Particle Physics (ETP), KIT, Karlsruhe, DE
+      </p>
 
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://www.itp.kit.edu/~abal/" target="_blank">Aritra Bal</a><sup>1,2</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="https://www.etp.kit.edu/~klute/" target="_blank">Markus Klute</a><sup>3</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="https://www.itp.kit.edu/~mspannow/" target="_blank">Michael Spannowsky</a><sup>1,2</sup>
-              </span>
-            </div>
+      <p class="project-venue">Preprint, arXiv:2612.00181 [hep-ph]</p>
+      <p class="correspondence">Correspondence: <a href="mailto:aritra.bal@kit.edu">aritra.bal@kit.edu</a></p>
 
-            <div class="affiliation-block">
-              <sup>1</sup>Institute for Theoretical Physics (ITP), KIT, Karlsruhe, DE &nbsp;&nbsp;
-              <sup>2</sup>Institute for Quantum Materials and Technologies (IQMT), KIT, Karlsruhe, DE<br>
-              <sup>3</sup>Institute of Experimental Particle Physics (ETP), KIT, Karlsruhe, DE
-            </div>
+      <p class="project-links">
+        <a href="https://arxiv.org/pdf/2612.00181" target="_blank" rel="noopener" class="project-link">Paper</a>
+        <span class="project-links__sep" aria-hidden="true">&middot;</span>
+        <a href="https://arxiv.org/abs/2612.00181" target="_blank" rel="noopener" class="project-link">arXiv</a>
+        <span class="project-links__sep" aria-hidden="true">&middot;</span>
+        <a href="https://zenodo.org/records/24743290" target="_blank" rel="noopener" class="project-link">Zenodo</a>
+        <span class="project-links__sep" aria-hidden="true">&middot;</span>
+        <a href="https://gitlab.kit.edu/aritra.bal/fisher-steering" target="_blank" rel="noopener" class="project-link">Code</a>
+      </p>
 
-            <p class="correspondence">
-              <em>Preprint, arXiv:2612.00181 [hep-ph] &nbsp;&middot;&nbsp;
-              Correspondence: <a href="mailto:aritra.bal@kit.edu">aritra.bal@kit.edu</a></em>
-            </p>
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-
-                <span class="link-block">
-                  <a href="https://arxiv.org/pdf/2612.00181" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2612.00181" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="ai ai-arxiv"></i></span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="https://zenodo.org/records/24743290" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="ai ai-zenodo"></i></span>
-                    <span>Zenodo</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="https://gitlab.kit.edu/aritra.bal/fisher-steering" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fab fa-gitlab"></i></span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </header>
 
 
-  <!-- ===== ABSTRACT ===== -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
+    <!-- ===== ABSTRACT ===== -->
+    <section class="project-section">
+      <h2>Abstract</h2>
             <p>
               At the Large Hadron Collider, the separation of quark-enriched signals, such as
               those produced by vector boson fusion, from gluon-rich QCD backgrounds is important
@@ -519,19 +198,13 @@
               of steering directions. The method can in principle adapt differentiable classifiers
               to new input distributions well beyond particle physics.
             </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ===== GENERATOR GAP ===== -->
-  <section class="section math-section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">The Generator Gap</h2>
+    <!-- ===== GENERATOR GAP ===== -->
+    <section class="project-section">
+      <h2>The Generator Gap</h2>
 
-      <div class="content has-text-justified">
         <p>
           For quark-gluon discrimination, where labels are not available in data, taggers are
           trained on simulated jets with known labels. The two event generators
@@ -552,36 +225,28 @@
           \(A_{P\to H} < A_{H\to H}\) and \(A_{H\to P} < A_{P\to P}\), whereas only the second
           inequality holds true for the CNN.
         </p>
-      </div>
 
-      <div class="columns is-centered" style="margin-top: 1.2rem; margin-bottom: 0.5rem;">
-        <div class="column is-half">
-          <img src="static/fisher-steering/ROC_CNN.png" class="paper-figure"
-               alt="ROC curves of the CNN trained and evaluated on Pythia and Herwig jets">
+      <figure class="project-figure">
+        <div class="figure-row figure-row--2">
+          <img src="static/fisher-steering/ROC_CNN.png" alt="ROC curves of the CNN trained and evaluated on Pythia and Herwig jets">
+          <img src="static/fisher-steering/ROC_ParticleNet.png" alt="ROC curves of ParticleNet trained and evaluated on Pythia and Herwig jets">
         </div>
-        <div class="column is-half">
-          <img src="static/fisher-steering/ROC_ParticleNet.png" class="paper-figure"
-               alt="ROC curves of ParticleNet trained and evaluated on Pythia and Herwig jets">
-        </div>
-      </div>
-      <p class="figure-caption">
+        <figcaption class="figure-caption">
         <strong>Figure 1:</strong> Gluon jet rejection \(1-\epsilon_G\) against quark jet efficiency
         for the CNN (left) and <span class="tt">ParticleNet</span> (right), trained on
         <span class="gen-label">Pythia</span> (blue) and on <span class="gen-label">Herwig</span>
         (orange), and evaluated on \(3\times10^{5}\) <span class="gen-label">Pythia</span> (solid)
         and <span class="gen-label">Herwig</span> (dashed) test jets. Each network is trained 5 times
         using independent random seeds.
-      </p>
-    </div>
-  </section>
+      </figcaption>
+      </figure>
+    </section>
 
 
-  <!-- ===== METHOD ===== -->
-  <section class="section hero is-light math-section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Weight-Space Repair</h2>
+    <!-- ===== METHOD ===== -->
+    <section class="project-section">
+      <h2>Weight-Space Repair</h2>
 
-      <div class="content has-text-justified">
         <p>
           Instead of regenerating training samples, changing the training objective or retraining
           the network, we correct a trained tagger that has learned an undesirable behaviour
@@ -602,7 +267,7 @@
           the predicted probabilities on target jets, and its evaluation does not require labels.
         </p>
 
-        <h3 class="title is-4" style="margin-top: 1.8rem;">Fisher scouting</h3>
+        <h3>Fisher scouting</h3>
         <p>
           Using a quadratic expansion of the target loss around the calibrated weights
           \(\boldsymbol{\theta}_c\), Fisher scouting predicts how much the loss would drop if
@@ -627,7 +292,7 @@
           than 15x.
         </p>
 
-        <h3 class="title is-4" style="margin-top: 1.8rem;">Fisher steering</h3>
+        <h3>Fisher steering</h3>
         <p>
           Within the active layers, with \(\Pi\) the projector onto their parameters, the leading
           eigenvectors of the projected Fisher matrix are the directions in weight space along
@@ -672,17 +337,13 @@
           A value of \(R_m = 0\) means no change, whereas \(R_m = 1\) matches the performance of a
           network trained on the target generator.
         </p>
-      </div>
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ===== RESULTS ===== -->
-  <section class="section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Results</h2>
+    <!-- ===== RESULTS ===== -->
+    <section class="project-section">
+      <h2>Results</h2>
 
-      <div class="content has-text-justified">
         <p>
           Fisher scouting ranks the convolutional blocks of both architectures above the batch
           normalisation, dense and output layers. Its layer ranking is highly correlated with that
@@ -701,52 +362,36 @@
           competitive with the finetuned models, for both sides of the generator gap
           (\(H\rightleftharpoons P\)).
         </p>
-      </div>
 
-      <div class="columns is-centered" style="margin-top: 1.2rem; margin-bottom: 0.5rem;">
-        <div class="column is-one-third">
-          <img src="static/fisher-steering/R_vs_K_N10e4_CNN.png" class="paper-figure"
-               alt="Recovered AUC fraction against number of directions K, CNN, Herwig to Pythia">
+      <figure class="project-figure">
+        <div class="figure-row figure-row--3">
+          <img src="static/fisher-steering/R_vs_K_N10e4_CNN.png" alt="Recovered AUC fraction against number of directions K, CNN, Herwig to Pythia">
+          <img src="static/fisher-steering/R_vs_K_N10e4_ParticleNet_Herwig_to_Pythia.png" alt="Recovered AUC fraction against number of directions K, ParticleNet, Herwig to Pythia">
+          <img src="static/fisher-steering/R_vs_K_N10e4_ParticleNet_Pythia_to_Herwig.png" alt="Recovered AUC fraction against number of directions K, ParticleNet, Pythia to Herwig">
         </div>
-        <div class="column is-one-third">
-          <img src="static/fisher-steering/R_vs_K_N10e4_ParticleNet_Herwig_to_Pythia.png" class="paper-figure"
-               alt="Recovered AUC fraction against number of directions K, ParticleNet, Herwig to Pythia">
-        </div>
-        <div class="column is-one-third">
-          <img src="static/fisher-steering/R_vs_K_N10e4_ParticleNet_Pythia_to_Herwig.png" class="paper-figure"
-               alt="Recovered AUC fraction against number of directions K, ParticleNet, Pythia to Herwig">
-        </div>
-      </div>
-      <p class="figure-caption">
+        <figcaption class="figure-caption">
         <strong>Figure 3:</strong> Recovered fraction \(R_{\mathrm{AUC}}\) on the target test set
         against the number of directions \(K\), for \(N = 10^4\) labelled target jets.
         Left: CNN, <span class="gen-label">Herwig</span>\(\to\)<span class="gen-label">Pythia</span>;
         middle: <span class="tt">ParticleNet</span>, <span class="gen-label">Herwig</span>\(\to\)<span class="gen-label">Pythia</span>;
         right: <span class="tt">ParticleNet</span>, <span class="gen-label">Pythia</span>\(\to\)<span class="gen-label">Herwig</span>.
-      </p>
+      </figcaption>
+      </figure>
 
-      <div class="columns is-centered" style="margin-top: 2rem; margin-bottom: 0.5rem;">
-        <div class="column is-one-third">
-          <img src="static/fisher-steering/R_vs_N_K30_CNN.png" class="paper-figure"
-               alt="Recovered AUC fraction against number of labelled target jets N, CNN, Herwig to Pythia">
+      <figure class="project-figure">
+        <div class="figure-row figure-row--3">
+          <img src="static/fisher-steering/R_vs_N_K30_CNN.png" alt="Recovered AUC fraction against number of labelled target jets N, CNN, Herwig to Pythia">
+          <img src="static/fisher-steering/R_vs_N_K5_ParticleNet_Herwig_to_Pythia.png" alt="Recovered AUC fraction against number of labelled target jets N, ParticleNet, Herwig to Pythia">
+          <img src="static/fisher-steering/R_vs_N_K5_ParticleNet_Pythia_to_Herwig.png" alt="Recovered AUC fraction against number of labelled target jets N, ParticleNet, Pythia to Herwig">
         </div>
-        <div class="column is-one-third">
-          <img src="static/fisher-steering/R_vs_N_K5_ParticleNet_Herwig_to_Pythia.png" class="paper-figure"
-               alt="Recovered AUC fraction against number of labelled target jets N, ParticleNet, Herwig to Pythia">
-        </div>
-        <div class="column is-one-third">
-          <img src="static/fisher-steering/R_vs_N_K5_ParticleNet_Pythia_to_Herwig.png" class="paper-figure"
-               alt="Recovered AUC fraction against number of labelled target jets N, ParticleNet, Pythia to Herwig">
-        </div>
-      </div>
-      <p class="figure-caption">
+        <figcaption class="figure-caption">
         <strong>Figure 4:</strong> Recovered fraction \(R_{\mathrm{AUC}}\) on the target test set
         against the number of labelled target jets \(N\), for Fisher steering and random directions
         with \(K = 30\) (CNN) and \(K = 5\) (<span class="tt">ParticleNet</span>), and for the finetunes of the
         active layers and of all layers. Panels as in Figure 3.
-      </p>
+      </figcaption>
+      </figure>
 
-      <div class="content has-text-justified" style="margin-top: 2rem;">
         <p>
           The generator gap is more pronounced at higher quark jet efficiencies. At
           \(N = 10^4\), Fisher steering along 5 directions recovers about \(50\%\) of the gap in
@@ -759,10 +404,10 @@
           at this working point and number of directions, is unable to improve the network above
           the null.
         </p>
-      </div>
 
-      <div class="table-container" style="margin-top: 1.2rem; overflow-x: auto;">
-        <table class="table is-bordered is-striped is-hoverable is-fullwidth results-table">
+      <figure class="project-figure">
+        <div class="table-scroll">
+        <table class="results-table">
           <thead>
             <tr>
               <th>Method</th>
@@ -798,25 +443,21 @@
             </tr>
           </tbody>
         </table>
-        <p class="figure-caption">
+        </div>
+        <figcaption class="figure-caption">
           <strong>Tables 2&ndash;4:</strong> Recovered fraction \(R_{1/\epsilon_G}^{(\epsilon_Q=0.7)}\)
           of the gluon rejection \(1/\epsilon_G\) at 70% quark efficiency, at \(N = 10^4\).
           Active layers: <span class="gen-label">EdgeConv1</span>+<span class="gen-label">EdgeConv2</span>
           (<span class="tt">ParticleNet</span>) and <span class="gen-label">Conv1</span>+<span class="gen-label">Conv2</span>
           (CNN). Mean \(\pm\) standard deviation over five seeds.
-        </p>
-      </div>
-    </div>
-  </section>
+        </figcaption>
+      </figure>
+    </section>
 
 
-  <!-- ===== CONCLUSION ===== -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Conclusion</h2>
-          <div class="content has-text-justified">
+    <!-- ===== CONCLUSION ===== -->
+    <section class="project-section">
+      <h2>Conclusion</h2>
             <p>
               The novelty of this weight-space repair is the dual role of the Fisher information
               matrix. Fisher scouting estimates how much changing each layer in isolation would
@@ -836,20 +477,14 @@
               distributions of a classifier, and Fisher-guided weight-space repair can therefore
               be applied in principle well beyond particle physics.
             </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ===== BIBTEX ===== -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
+    <!-- ===== BIBTEX ===== -->
+    <section class="project-section" id="BibTeX">
       <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
-        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
+        <h2>BibTeX</h2>
+        <button class="copy-bibtex-btn" type="button" title="Copy BibTeX to clipboard">
           <span class="copy-text">Copy</span>
         </button>
       </div>
@@ -862,32 +497,50 @@
       primaryClass={hep-ph},
       url={https://arxiv.org/abs/2612.00181}, 
 }</code></pre>
-    </div>
-  </section>
+    </section>
 
 
+  </main>
+
+  <!-- ───────────────────── FOOTER ───────────────────── -->
   <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This page was built using the
-              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>
-              which was adopted from the
-              <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-              You are free to borrow the source code of this website, we just ask that you
-              link back to this page in the footer.<br>
-              This website is licensed under a
-              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
-                Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-          </div>
-        </div>
-      </div>
+    <div class="footer__links">
+
+      <a href="https://github.com/neutrino-man4" target="_blank" rel="noopener" class="footer__icon-link" aria-label="GitHub">
+        <span class="footer__icon footer__icon--github" aria-hidden="true"></span>
+        <span>GitHub</span>
+      </a>
+
+      <span class="footer__sep"></span>
+
+      <a href="https://scholar.google.com/citations?user=IcomXjAAAAAJ&hl=en" target="_blank" rel="noopener" class="footer__icon-link" aria-label="Google Scholar">
+        <span class="footer__icon footer__icon--scholar" aria-hidden="true"></span>
+        <span>Google Scholar</span>
+      </a>
+
+      <span class="footer__sep"></span>
+
+      <a href="mailto:aritra.bal@dont-spam-kit.edu" class="footer__icon-link" aria-label="Email">
+        <span class="footer__icon footer__icon--mail" aria-hidden="true"></span>
+        <span>Email</span>
+      </a>
+
+      <span class="footer__sep"></span>
+
+      <a href="https://inspirehep.net/authors/1809400" target="_blank" rel="noopener" class="footer__icon-link" aria-label="INSPIRE-HEP">
+        <span>INSPIRE-HEP</span>
+      </a>
+
+    </div>
+    <div class="footer__right">
+      <p class="footer__plots-hint">Click <a href="https://www.itp.kit.edu/~abal/plots/" target="_blank" rel="noopener" class="footer__plots-link">here</a> for plots</p>
+      <p class="footer__copy" data-i18n="footer.copy">&copy; 2026 Aritra Bal &nbsp;&middot;&nbsp; Karlsruhe Institute of Technology</p>
+      <p class="footer__copy footer__credit">Page layout adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a></p>
     </div>
   </footer>
 
-  </main>
+  <script src="../../lang.js"></script>
+  <script src="../../main.js"></script>
+  <script src="../static/js/project.js"></script>
 </body>
 </html>

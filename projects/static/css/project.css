@@ -1,0 +1,295 @@
+/* ============================================================
+   project.css — Shared styles for the project pages
+   (1P1Q, QUIVER, Fisher Steering)
+   Extends style.css (tokens, navbar, footer already defined)
+   ============================================================ */
+
+/* ─── Page shell (same container as publications.html) ───── */
+.project-page {
+  margin-top: var(--nav-h);
+  padding: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 8vw, 8rem);
+  width: 100%;
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ─── Header: logo, title, authors, venue, links ─────────── */
+.project-header {
+  animation: fadeUp 0.7s ease both;
+}
+
+.project-logo {
+  width: 280px;
+  height: auto;
+  margin-bottom: var(--space-6);
+}
+.project-logo--lg { width: 320px; }
+
+.project-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 1.2rem;
+}
+
+.project-authors {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.project-authors .author { white-space: nowrap; }
+
+.project-authors a {
+  color: var(--accent-ink);
+  font-weight: 400;
+}
+.project-authors a.is-self { font-weight: 500; }
+.project-authors a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.project-page sup {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+.project-affiliations {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  margin-top: var(--space-2);
+}
+.project-affiliations sup {
+  font-weight: 500;
+  color: var(--accent-ink);
+}
+
+.project-venue,
+.correspondence {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--ink-faint);
+  line-height: 1.6;
+}
+.project-venue { margin-top: var(--space-4); }
+.project-venue strong { font-weight: 400; }
+.correspondence a { color: var(--accent-ink); }
+.correspondence a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Text links separated by middle dots (publications link type) */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem 0.6rem;
+  margin-top: var(--space-5);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.project-link { color: var(--accent-ink); }
+.project-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.project-links__sep { color: var(--ink-faint); }
+
+/* ─── Sections ───────────────────────────────────────────── */
+.project-section { margin-top: var(--space-20); }
+
+.project-section h2 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-bottom: var(--space-4);
+}
+
+.project-section h3 {
+  font-family: var(--font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: var(--space-8) 0 var(--space-3);
+}
+
+.project-section p {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  text-align: left;
+}
+.project-section p + p { margin-top: var(--space-4); }
+
+.project-section strong { font-weight: 500; }
+.text-accent { color: var(--accent-ink); }
+
+.onepq-label,
+.quiver-label,
+.gen-label {
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+}
+
+.tt {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-weight: 400;
+}
+
+/* ─── Display equations: scroll inside their own box ─────── */
+.eq-block {
+  margin: var(--space-5) 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+}
+.eq-block mjx-container[jax="CHTML"][display="true"] {
+  margin: 0.25em 0;
+}
+
+/* ─── Figures ────────────────────────────────────────────── */
+.project-figure { margin: var(--space-8) 0; }
+.project-figure--narrow {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.project-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.figure-row {
+  display: grid;
+  gap: var(--space-5);
+}
+.figure-row--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.figure-row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.figure-row > .project-figure { margin: 0; }
+div.figure-row { margin: var(--space-8) 0; }
+.project-figure > .figure-row { margin: 0; }
+
+.figure-caption {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink-faint);
+  margin-top: var(--space-3);
+}
+.figure-caption strong {
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+/* ─── Tables: scroll inside their own box ────────────────── */
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+.results-table th,
+.results-table td {
+  border: 1px solid var(--line);
+  padding: 0.5em 0.75em;
+  vertical-align: middle;
+  text-align: center;
+}
+.results-table th:first-child,
+.results-table td:first-child { text-align: left; }
+.results-table th {
+  background: var(--cream-dark);
+  font-weight: 500;
+}
+.results-table strong { font-weight: 500; }
+.results-table tbody tr:nth-child(even) { background: var(--cream); }
+.results-table tbody tr:hover { background: var(--cream-dark); }
+.results-table .highlight-row td {
+  background: var(--sage-bg);
+  font-weight: 500;
+}
+
+/* ─── BibTeX ─────────────────────────────────────────────── */
+.bibtex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+.bibtex-header h2 { margin-bottom: 0; }
+
+.copy-bibtex-btn {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--accent-ink);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.copy-bibtex-btn:hover,
+.copy-bibtex-btn.copied {
+  background: var(--sage-bg);
+  border-color: var(--accent);
+}
+
+#bibtex-code {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink);
+  overflow-x: auto;
+}
+
+/* ─── Footer credit line ─────────────────────────────────── */
+.footer__credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+.footer__credit a:hover {
+  color: var(--accent-ink);
+  text-decoration-color: currentColor;
+}
+
+/* ─── Responsive ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .project-page { padding: 2rem 1.2rem; }
+  .project-logo,
+  .project-logo--lg { width: 150px; }
+  .figure-row--2,
+  .figure-row--3 { grid-template-columns: 1fr; }
+  .eq-block mjx-container[display="true"] { font-size: 85% !important; }
+}

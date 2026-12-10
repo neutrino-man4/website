@@ -57,7 +57,6 @@
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
   <title>1P1Q</title>
@@ -66,139 +65,11 @@
   <link rel="icon" type="image/png" href="static/1P1Q/1p1q_logo.png">
   <link rel="apple-touch-icon" href="static/1P1Q/1p1q_logo.png">
 
-  <!-- Critical CSS - Load synchronously -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.3/dist/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bulma-slider@2.0.4/dist/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.3/dist/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-slider@2.0.4/dist/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../static/css/project.css">
 
   <!-- Fonts - Optimized loading -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-
-  <!-- Site navbar styles -->
-  <style>
-    .site-navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
-      background: #f5f3ef;
-      border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      z-index: 10000;
-      gap: 1rem;
-    }
-    .site-navbar__brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-    .site-navbar__name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: #1c1e1b;
-      line-height: 1.15;
-    }
-    .site-navbar__title {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      color: #666963;
-    }
-    .site-navbar__links {
-      display: flex;
-      gap: 2.4rem;
-      align-items: center;
-      margin: 0 auto;
-    }
-    .site-nav-link {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: #4a4d48;
-      position: relative;
-      transition: color 0.28s ease;
-      text-decoration: none;
-    }
-    .site-nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -3px;
-      width: 0; height: 1.5px;
-      background: #4d7a52;
-      transition: width 0.28s ease;
-    }
-    .site-nav-link:hover { color: #456e4a; }
-    .site-nav-link:hover::after { width: 100%; }
-    .site-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-      flex-shrink: 0;
-    }
-    .site-hamburger span {
-      display: block;
-      width: 24px; height: 1.5px;
-      background: #1c1e1b;
-      transition: 0.28s ease;
-    }
-    .site-mobile-nav {
-      display: none;
-      flex-direction: column;
-      position: fixed;
-      top: 72px; left: 0; right: 0;
-      background: #f5f3ef;
-      border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      z-index: 9999;
-      overflow: hidden;
-      max-height: 0;
-      transition: max-height 0.35s ease;
-    }
-    .site-mobile-nav.open { max-height: 260px; }
-    .site-mobile-nav .site-nav-link {
-      padding: 1rem 2rem;
-      border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      font-size: 1rem;
-      display: block;
-    }
-    #main-content { margin-top: 72px; }
-    .more-works-container { top: calc(72px + 1rem) !important; }
-    /* Phones: keep the More Works dropdown below the button instead of above it, behind the navbar */
-    @media (max-width: 768px) {
-      .more-works-container { bottom: auto !important; }
-      .more-works-dropdown { top: calc(100% + 0.5rem) !important; bottom: auto !important; right: 0 !important; width: calc(100vw - 2rem) !important; }
-    }
-    @media (max-width: 640px) {
-      .site-navbar__links { display: none; }
-      .site-hamburger { display: flex; }
-      .site-mobile-nav { display: flex; }
-      .site-navbar__title { display: none; }
-    }
-  </style>
 
   <!-- MathJax for equation rendering -->
   <script>
@@ -212,42 +83,6 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/js/all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.js"></script>
-  <script defer src="static/js/bulma-slider.js"></script>
-  <script defer src="static/js/index.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var btn = document.getElementById('siteHamburger');
-      var nav = document.getElementById('siteMobileNav');
-      if (!btn || !nav) return;
-      btn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open);
-        var spans = btn.querySelectorAll('span');
-        if (open) {
-          spans[0].style.cssText = 'transform:translateY(6.5px) rotate(45deg)';
-          spans[1].style.cssText = 'opacity:0;transform:scaleX(0)';
-          spans[2].style.cssText = 'transform:translateY(-6.5px) rotate(-45deg)';
-        } else {
-          spans.forEach(function (s) { s.style.cssText = ''; });
-        }
-      });
-      document.addEventListener('click', function (e) {
-        if (!btn.contains(e.target) && !nav.contains(e.target)) {
-          nav.classList.remove('open');
-          btn.querySelectorAll('span').forEach(function (s) { s.style.cssText = ''; });
-        }
-      });
-      var nb = document.querySelector('.site-navbar');
-      window.addEventListener('scroll', function () {
-        nb.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.07)' : 'none';
-      }, { passive: true });
-    });
-  </script>
 
   <!-- Structured Data for Academic Papers -->
   <script type="application/ld+json">
@@ -283,229 +118,81 @@
   }
   </script>
 
-  <style>
-    .affiliation-block {
-      font-size: 0.85em;
-      color: #4a4d48;
-      margin-top: 0.6rem;
-      line-height: 1.8;
-    }
-    .affiliation-block sup {
-      font-weight: 500;
-      color: #456e4a;
-    }
-    .publication-logo {
-      width: 280px;
-      height: auto;
-      margin: 0 auto 1.2rem;
-      display: block;
-      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.10));
-    }
-    @media screen and (max-width: 768px) {
-      .publication-logo {
-        width: 140px;
-        margin-bottom: 1rem;
-      }
-    }
-    .results-table th {
-      background-color: #ece9e3;
-      font-weight: 500;
-    }
-    .results-table td, .results-table th {
-      vertical-align: middle;
-      text-align: center;
-    }
-    .results-table td:first-child, .results-table th:first-child {
-      text-align: left;
-    }
-    .figure-caption {
-      font-size: 0.85em;
-      color: #666963;
-      text-align: center;
-      margin-top: 0.6rem;
-      line-height: 1.5;
-    }
-    .math-section .content p {
-      margin-bottom: 0.8rem;
-    }
-    .eq-block {
-      margin: 1.2rem 0;
-    }
-    .section-subtitle {
-      font-size: 1.1em;
-      font-weight: 500;
-      margin-top: 1.5rem;
-      margin-bottom: 0.5rem;
-      color: #4a4d48;
-    }
-    .correspondence em { font-style: normal; }
-    .correspondence strong { font-weight: 400; }
-    .correspondence {
-      font-size: 0.82em;
-      color: #666963;
-      margin-top: 0.5rem;
-      font-family: var(--font-mono);
-    }
-    .onepq-label {
-      font-variant: small-caps;
-      letter-spacing: 0.02em;
-    }
-    .highlight-row td {
-      background-color: #edf2ee !important;
-      font-weight: 500;
-    }
-  </style>
 </head>
 <body>
 
   <!-- ───────────────────── NAVBAR ───────────────────── -->
-  <header class="site-navbar">
-    <div class="site-navbar__brand">
-      <span class="site-navbar__name">Dr. Aritra Bal, PhD</span>
-      <span class="site-navbar__title">Particle physicist &amp; ML researcher</span>
+  <header class="navbar">
+    <div class="navbar__brand">
+      <span class="navbar__name" data-i18n="navbar.name">Dr. Aritra Bal, PhD</span>
+      <span class="navbar__title" data-i18n="navbar.title">Particle physicist &amp; ML researcher</span>
     </div>
-    <nav class="site-navbar__links">
-      <a href="../../index.html"        class="site-nav-link">Home</a>
-      <a href="../../about.html"        class="site-nav-link">About me</a>
-      <a href="../../research.html"     class="site-nav-link">Research</a>
-      <a href="../../publications.html" class="site-nav-link">Publications</a>
+    <nav class="navbar__links">
+      <a href="../../index.html"        class="nav-link"  data-i18n="nav.home">Home</a>
+      <a href="../../about.html"        class="nav-link"  data-i18n="nav.about">About me</a>
+      <a href="../../research.html"     class="nav-link"  data-i18n="nav.research">Research</a>
+      <a href="../../publications.html" class="nav-link"  data-i18n="nav.publications">Publications</a>
+      <a href="../index.html"           class="nav-link active" data-i18n="nav.projects">Projects</a>
     </nav>
-    <button class="site-hamburger" id="siteHamburger" aria-label="Toggle menu">
+    <button class="lang-btn" id="langBtn" aria-label="Switch language"><span class="lang-opt is-active" data-lang="en">EN</span><span class="lang-opt" data-lang="de">DE</span></button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
   <!-- Mobile nav drawer -->
-  <div class="site-mobile-nav" id="siteMobileNav">
-    <a href="../../index.html"        class="site-nav-link">Home</a>
-    <a href="../../about.html"        class="site-nav-link">About me</a>
-    <a href="../../research.html"     class="site-nav-link">Research</a>
-    <a href="../../publications.html" class="site-nav-link">Publications</a>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="../../index.html"        class="nav-link"  data-i18n="nav.home">Home</a>
+    <a href="../../about.html"        class="nav-link"  data-i18n="nav.about">About me</a>
+    <a href="../../research.html"     class="nav-link"  data-i18n="nav.research">Research</a>
+    <a href="../../publications.html" class="nav-link"  data-i18n="nav.publications">Publications</a>
+    <a href="../index.html"           class="nav-link active" data-i18n="nav.projects">Projects</a>
   </div>
 
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
+  <main class="project-page">
 
-  <!-- More Works Dropdown -->
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="works-list">
-        <a href="https://www.itp.kit.edu/~abal/projects/quiver" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>Quiver: QUantum-Informed Views for Enhanced Representations in Large Machine Learning Models</h5>
-            <p>Augmenting large classical models with a quantum Fisher information view derived from variational quantum circuits.</p>
-            <span class="work-venue">ICML 2026 AI4Physics Workshop</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
-    </div>
-  </div>
+    <!-- ===== TITLE ===== -->
+    <header class="project-header">
 
-  <main id="main-content">
+      <img src="static/1P1Q/1p1q_logo.png" alt="1P1Q logo" class="project-logo">
 
-  <!-- ===== HERO / TITLE ===== -->
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
+      <h1 class="project-title">
+        One Particle &ndash; One Qubit:
+        Particle Physics Data Encoding for Quantum Machine Learning
+      </h1>
 
-            <img
-              src="static/1P1Q/1p1q_logo.png"
-              alt="1P1Q logo"
-              class="publication-logo"
-            >
+      <p class="project-authors">
+        <span class="author"><a href="https://www.itp.kit.edu/~abal/" target="_blank" class="is-self">Aritra Bal</a><sup>1</sup>,</span>
+        <span class="author"><a href="https://www.etp.kit.edu/~klute/" target="_blank">Markus Klute</a><sup>1</sup>,</span>
+        <span class="author"><a href="https://profiles.imperial.ac.uk/b.maier" target="_blank">Benedikt Maier</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://www.ucl.ac.uk/mathematical-physical-sciences/melik-oughton-phd-student" target="_blank">Melik Oughton</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://uk.linkedin.com/in/ericpezone" target="_blank">Eric Pezone</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://www.ippp.dur.ac.uk/profile/spannowsky" target="_blank">Michael Spannowsky</a><sup>3</sup></span>
+      </p>
 
-            <h1 class="title is-1 publication-title">
-              One Particle &ndash; One Qubit:
-              Particle Physics Data Encoding for Quantum Machine Learning
-            </h1>
+      <p class="project-affiliations">
+        <sup>1</sup>Institute of Experimental Particle Physics (ETP), Karlsruhe Institute of Technology, Karlsruhe, DE &nbsp;&nbsp;
+        <sup>2</sup>Imperial-X and Department of Physics, Imperial College of Science, Technology and Medicine, London, UK<br>
+        <sup>3</sup>Institute for Particle Physics Phenomenology (IPPP), Durham University, Durham, UK
+      </p>
 
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://www.itp.kit.edu/~abal/" target="_blank">Aritra Bal</a><sup>1</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="https://www.etp.kit.edu/~klute/" target="_blank">Markus Klute</a><sup>1</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="https://profiles.imperial.ac.uk/b.maier" target="_blank">Benedikt Maier</a><sup>2</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="https://www.ucl.ac.uk/mathematical-physical-sciences/melik-oughton-phd-student" target="_blank">Melik Oughton</a><sup>2</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="https://uk.linkedin.com/in/ericpezone" target="_blank">Eric Pezone</a><sup>2</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="https://www.ippp.dur.ac.uk/profile/spannowsky" target="_blank">Michael Spannowsky</a><sup>3</sup>
-              </span>
-            </div>
+      <p class="project-venue">Physical Review D <strong>112</strong>, 076004 (2025)</p>
+      <p class="correspondence">Correspondence: <a href="mailto:aritra.bal@kit.edu">aritra.bal@kit.edu</a></p>
 
-            <div class="affiliation-block">
-              <sup>1</sup>Institute of Experimental Particle Physics (ETP), Karlsruhe Institute of Technology, Karlsruhe, DE &nbsp;&nbsp;
-              <sup>2</sup>Imperial-X and Department of Physics, Imperial College of Science, Technology and Medicine, London, UK<br>
-              <sup>3</sup>Institute for Particle Physics Phenomenology (IPPP), Durham University, Durham, UK
-            </div>
+      <p class="project-links">
+        <a href="https://journals.aps.org/prd/abstract/10.1103/l8y2-87vq" target="_blank" rel="noopener" class="project-link">Paper</a>
+        <span class="project-links__sep" aria-hidden="true">&middot;</span>
+        <a href="#" target="_blank" rel="noopener" class="project-link">Code</a>
+        <span class="project-links__sep" aria-hidden="true">&middot;</span>
+        <a href="https://arxiv.org/abs/2502.17301" target="_blank" rel="noopener" class="project-link">arXiv</a>
+      </p>
 
-            <p class="correspondence">
-              <em>Physical Review D <strong>112</strong>, 076004 (2025) &nbsp;&middot;&nbsp;
-              Correspondence: <a href="mailto:aritra.bal@kit.edu">aritra.bal@kit.edu</a></em>
-            </p>
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-
-                <span class="link-block">
-                  <a href="https://journals.aps.org/prd/abstract/10.1103/l8y2-87vq" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="#" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2502.17301" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="ai ai-arxiv"></i></span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </header>
 
 
-  <!-- ===== ABSTRACT ===== -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
+    <!-- ===== ABSTRACT ===== -->
+    <section class="project-section">
+      <h2>Abstract</h2>
             <p>
               We introduce <strong>1P1Q</strong> (1&nbsp;Particle &ndash; 1&nbsp;Qubit), a novel quantum data
               encoding scheme for high-energy physics (HEP), where each reconstructed particle
@@ -527,19 +214,13 @@
               experimental data from the CMS detector, establishing the robustness of
               1P1Q in practical HEP applications.
             </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ===== METHOD / MATH ===== -->
-  <section class="section math-section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">The 1P1Q Encoding</h2>
+    <!-- ===== METHOD / MATH ===== -->
+    <section class="project-section">
+      <h2>The 1P1Q Encoding</h2>
 
-      <div class="content has-text-justified">
 
         <p>
           In collider measurements, each reconstructed particle is fully characterised by
@@ -550,7 +231,7 @@
           geometry-preserving bridge between particle kinematics and quantum state space.
         </p>
 
-        <h3 class="title is-4">Bloch Sphere Mapping</h3>
+        <h3>Bloch Sphere Mapping</h3>
         <p>
           The pseudorapidity and azimuthal angle of particle \(k\), modulated by its
           relative transverse momentum and a trainable sigmoid scale factor \(f\),
@@ -596,30 +277,22 @@
           in a top-quark jet and a QCD light-quark jet.
         </p>
 
-      </div>
 
       <!-- Bloch sphere figure -->
-      <div class="columns is-centered" style="margin-top: 1.5rem; margin-bottom: 0.5rem;">
-        <div class="column is-four-fifths">
-          <img
-            src="static/1P1Q/3d_spheres.png"
-            alt="Bloch sphere visualisation of 1P1Q encoding for a top-quark jet and a QCD jet"
-            style="width: 100%; height: auto; border-radius: 6px; display: block;"
-          >
-          <p class="figure-caption">
+      <figure class="project-figure">
+        <img src="static/1P1Q/3d_spheres.png" alt="Bloch sphere visualisation of 1P1Q encoding for a top-quark jet and a QCD jet">
+        <figcaption class="figure-caption">
             <strong>Figure 1:</strong> Bloch sphere representation of the 1P1Q encoding applied to the ten
             hardest particles of a top-quark jet (\(t \to b q\bar{q}'\), red) and a QCD light-flavor jet
             (blue) at comparable jet \(p_\text{T} \approx 714\,\text{GeV}\).
             Left: before applying the trainable scale factor (\(f = 1\));
             right: after training, where \(w\) converges to \(f = 7.268\),
             spreading the encoded states across the full sphere and improving discriminative power.
-          </p>
-        </div>
-      </div>
+          </figcaption>
+      </figure>
 
-      <div class="content has-text-justified" style="margin-top: 1.5rem;">
 
-        <h3 class="title is-4">Quantum Autoencoder (QAE) for Anomaly Detection</h3>
+        <h3>Quantum Autoencoder (QAE) for Anomaly Detection</h3>
         <p>
           The QAE compresses the \(N\)-qubit encoded state into a smaller latent representation
           by replacing \(N_\text{trash}\) qubits with \(N_\text{ref} = N_\text{trash}\)
@@ -651,7 +324,7 @@
           anomaly score without requiring signal labels during training.
         </p>
 
-        <h3 class="title is-4" style="margin-top: 1.8rem;">Variational Quantum Circuit (VQC) for Classification</h3>
+        <h3>Variational Quantum Circuit (VQC) for Classification</h3>
         <p>
           For supervised classification, a VQC uses the same 1P1Q encoding followed by
           nearest-neighbor CNOT entanglement and three trainable rotations per qubit:
@@ -680,77 +353,60 @@
           performance competitive with billion-parameter-era state-of-the-art classical models.
         </p>
 
-      </div>
 
       <!-- Circuit figures -->
-      <div class="columns is-centered" style="margin-top: 1.5rem;">
-        <div class="column is-half">
-          <img
-            src="static/1P1Q/qae_circuit-1.png"
-            alt="QAE circuit diagram for anomaly detection"
-            style="width: 100%; height: auto; border-radius: 6px; display: block;"
-          >
-          <p class="figure-caption">
+      <div class="figure-row figure-row--2">
+        <figure class="project-figure">
+          <img src="static/1P1Q/qae_circuit-1.png" alt="QAE circuit diagram for anomaly detection">
+          <figcaption class="figure-caption">
             <strong>Figure 2a:</strong> Quantum Autoencoder (QAE) circuit for anomaly detection,
             shown for a 4-particle input. Encoding layers (\(R_Y\), \(R_X\)) are followed by
             all-to-all CNOT entanglement, trainable rotations (Rot), and a SWAP test
             with an ancillary qubit to measure fidelity against the \(|0\rangle\) reference.
-          </p>
-        </div>
-        <div class="column is-half">
-          <img
-            src="static/1P1Q/vqc_circuit-1.png"
-            alt="VQC circuit diagram for supervised jet classification"
-            style="width: 100%; height: auto; border-radius: 6px; display: block;"
-          >
-          <p class="figure-caption">
+          </figcaption>
+        </figure>
+        <figure class="project-figure">
+          <img src="static/1P1Q/vqc_circuit-1.png" alt="VQC circuit diagram for supervised jet classification">
+          <figcaption class="figure-caption">
             <strong>Figure 2b:</strong> Variational Quantum Circuit (VQC) for supervised
             classification, shown for an 8-particle input. Nearest-neighbor CNOT
             entanglement replaces all-to-all coupling, and the final measurement
             is a Pauli \(Z\) expectation on qubit 0.
-          </p>
-        </div>
+          </figcaption>
+        </figure>
       </div>
 
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ===== RESULTS ===== -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Results</h2>
+    <!-- ===== RESULTS ===== -->
+    <section class="project-section">
+      <h2>Results</h2>
 
       <!-- QAE Anomaly Detection -->
-      <h3 class="title is-4">Anomaly Detection with the QAE</h3>
-      <p class="has-text-justified" style="margin-bottom: 1rem;">
+      <h3>Anomaly Detection with the QAE</h3>
+      <p>
         The QAE is trained on background QCD jets from the JetClass dataset and on real
         CMS JetHT data recorded in 2016 (&gt;99% QCD jets). Figure 3 shows the quantum
         fidelity \(\langle T|R\rangle\) distributions for the CMS-trained model:
         signal jets (top-quark decays) produce systematically lower fidelity than background,
         confirming that the 1P1Q-encoded QAE extracts physically meaningful substructure
-        information even from raw experimental data, without access to high-level features. <span style="color: #456e4a;">To the best of our knowledge, this is the first demonstration of a QML model trained on real collider data, validating the practical applicability of 1P1Q in experimental HEP contexts.</span>
+        information even from raw experimental data, without access to high-level features. <span class="text-accent">To the best of our knowledge, this is the first demonstration of a QML model trained on real collider data, validating the practical applicability of 1P1Q in experimental HEP contexts.</span>
       </p>
 
       <!-- Fidelity distribution figure -->
-      <div class="columns is-centered" style="margin-bottom: 1.5rem;">
-        <div class="column is-three-quarters">
-          <img
-            src="static/1P1Q/fidelity_AOJ_QCD_TTBar-1.png"
-            alt="Quantum fidelity distributions for QAE trained on CMS JetHT data"
-            style="width: 100%; height: auto; border-radius: 6px; display: block;"
-          >
-          <p class="figure-caption">
+      <figure class="project-figure project-figure--narrow">
+        <img src="static/1P1Q/fidelity_AOJ_QCD_TTBar-1.png" alt="Quantum fidelity distributions for QAE trained on CMS JetHT data">
+        <figcaption class="figure-caption">
             <strong>Figure 3:</strong> Quantum fidelity \(\langle T|R\rangle\) distributions for
             a 10-qubit QAE with a 2-qubit latent space, trained on real CMS JetHT 2016 data
             (blue shaded). Orange: simulated QCD jets (JetClass); green: top-quark signal
             \(t \to b q\bar{q}'\). Signal jets accumulate at lower fidelity values,
             providing a clean anomaly score without signal supervision.
-          </p>
-        </div>
-      </div>
+          </figcaption>
+      </figure>
 
-      <p class="has-text-justified" style="margin-bottom: 1rem;">
+      <p>
         Table 1 quantifies the AUC performance of the 1P1Q QAE against a
         classical autoencoder (CAE) on the same 10-particle input. The CAE is
         substantially larger: its encoder has an input vector of size \(30\),
@@ -761,8 +417,9 @@
       </p>
 
       <!-- AUC Table I -->
-      <div class="table-container" style="margin-bottom: 2rem; overflow-x: auto;">
-        <table class="table is-bordered is-striped is-hoverable results-table" style="max-width:600px; margin: 0 auto;">
+      <figure class="project-figure">
+        <div class="table-scroll">
+        <table class="results-table">
           <thead>
             <tr>
               <th>Algorithm</th>
@@ -786,16 +443,17 @@
             </tr>
           </tbody>
         </table>
-        <p class="figure-caption" style="max-width:600px; margin: 0.5rem auto 0;">
+        </div>
+        <figcaption class="figure-caption">
           <strong>Table 1:</strong> AUC scores for the 1P1Q QAE vs. classical autoencoder (CAE),
           trained on a 10-particle input space. QAE rows shaded. The QAE uses \(31\) parameters;
           the CAE uses \({\sim}2500\).
-        </p>
-      </div>
+        </figcaption>
+      </figure>
 
       <!-- VQC vs ParT -->
-      <h3 class="title is-4" style="margin-top: 1.5rem;">Supervised Classification: VQC vs. Particle Transformer</h3>
-      <p class="has-text-justified" style="margin-bottom: 1rem;">
+      <h3>Supervised Classification: VQC vs. Particle Transformer</h3>
+      <p>
         For top-quark jet tagging (\(t \to bq\bar{q}'\) vs. QCD), both the VQC and the
         Particle Transformer (ParT) are trained on \(1000\) jets using the ten hardest
         jet constituents. The VQC achieves an AUC of \(0.885\) with only \(32\) trainable
@@ -806,26 +464,20 @@
       </p>
 
       <!-- ROC figure -->
-      <div class="columns is-centered" style="margin-bottom: 2rem;">
-        <div class="column is-three-quarters">
-          <img
-            src="static/1P1Q/VQC_vs_ParT-1.png"
-            alt="ROC curve comparison of VQC (1P1Q) and Particle Transformer"
-            style="width: 100%; height: auto; border-radius: 6px; display: block;"
-          >
-          <p class="figure-caption">
+      <figure class="project-figure project-figure--narrow">
+        <img src="static/1P1Q/VQC_vs_ParT-1.png" alt="ROC curve comparison of VQC (1P1Q) and Particle Transformer">
+        <figcaption class="figure-caption">
             <strong>Figure 4:</strong> Receiver Operating Characteristic (ROC) curves for the
             VQC trained with 1P1Q encoding (AUC \(= 0.885\), \(\text{REJ}_{90\%} = 4.49\))
             and the Particle Transformer (AUC \(= 0.898\), \(\text{REJ}_{90\%} = 3.89\)),
             both trained on the same 1000-jet sample with 10 particles per jet.
             Background rejection \(1/\epsilon_B\) is shown on a logarithmic scale.
-          </p>
-        </div>
-      </div>
+          </figcaption>
+      </figure>
 
       <!-- Feature ablation table -->
-      <h3 class="title is-4" style="margin-top: 1rem;">Feature Ablation of the 1P1Q Encoding</h3>
-      <p class="has-text-justified" style="margin-bottom: 1rem;">
+      <h3>Feature Ablation of the 1P1Q Encoding</h3>
+      <p>
         To assess which kinematic variables drive performance, features encoded per qubit
         are removed one at a time. Table 2 shows AUC scores for the benchmark signal
         \(t \to bq\bar{q}'\). All three variables are necessary; removing \(p_\text{T}\)
@@ -833,8 +485,9 @@
         correlations in jet substructure analysis.
       </p>
 
-      <div class="table-container" style="overflow-x: auto;">
-        <table class="table is-bordered is-striped is-hoverable results-table" style="max-width:640px; margin: 0 auto;">
+      <figure class="project-figure">
+        <div class="table-scroll">
+        <table class="results-table">
           <thead>
             <tr>
               <th>Algorithm</th>
@@ -861,25 +514,23 @@
             </tr>
           </tbody>
         </table>
-        <p class="figure-caption" style="max-width:640px; margin: 0.5rem auto 0;">
+        </div>
+        <figcaption class="figure-caption">
           <strong>Table 2:</strong> AUC scores vs. input feature combinations for
           signal \(t \to bq\bar{q}'\). Including all three kinematic variables
           consistently gives the best performance. Removing \(p_\text{T}\) causes
           the largest degradation for both models.
-        </p>
-      </div>
+        </figcaption>
+      </figure>
 
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ===== BIBTEX ===== -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
+    <!-- ===== BIBTEX ===== -->
+    <section class="project-section" id="BibTeX">
       <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
-        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
+        <h2>BibTeX</h2>
+        <button class="copy-bibtex-btn" type="button" title="Copy BibTeX to clipboard">
           <span class="copy-text">Copy</span>
         </button>
       </div>
@@ -897,32 +548,50 @@
   archivePrefix = {arXiv},
   primaryClass  = {hep-ph},
 }</code></pre>
-    </div>
-  </section>
+    </section>
 
 
+  </main>
+
+  <!-- ───────────────────── FOOTER ───────────────────── -->
   <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This page was built using the
-              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>
-              which was adopted from the
-              <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-              You are free to borrow the source code of this website, we just ask that you
-              link back to this page in the footer.<br>
-              This website is licensed under a
-              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
-                Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-          </div>
-        </div>
-      </div>
+    <div class="footer__links">
+
+      <a href="https://github.com/neutrino-man4" target="_blank" rel="noopener" class="footer__icon-link" aria-label="GitHub">
+        <span class="footer__icon footer__icon--github" aria-hidden="true"></span>
+        <span>GitHub</span>
+      </a>
+
+      <span class="footer__sep"></span>
+
+      <a href="https://scholar.google.com/citations?user=IcomXjAAAAAJ&hl=en" target="_blank" rel="noopener" class="footer__icon-link" aria-label="Google Scholar">
+        <span class="footer__icon footer__icon--scholar" aria-hidden="true"></span>
+        <span>Google Scholar</span>
+      </a>
+
+      <span class="footer__sep"></span>
+
+      <a href="mailto:aritra.bal@dont-spam-kit.edu" class="footer__icon-link" aria-label="Email">
+        <span class="footer__icon footer__icon--mail" aria-hidden="true"></span>
+        <span>Email</span>
+      </a>
+
+      <span class="footer__sep"></span>
+
+      <a href="https://inspirehep.net/authors/1809400" target="_blank" rel="noopener" class="footer__icon-link" aria-label="INSPIRE-HEP">
+        <span>INSPIRE-HEP</span>
+      </a>
+
+    </div>
+    <div class="footer__right">
+      <p class="footer__plots-hint">Click <a href="https://www.itp.kit.edu/~abal/plots/" target="_blank" rel="noopener" class="footer__plots-link">here</a> for plots</p>
+      <p class="footer__copy" data-i18n="footer.copy">&copy; 2026 Aritra Bal &nbsp;&middot;&nbsp; Karlsruhe Institute of Technology</p>
+      <p class="footer__copy footer__credit">Page layout adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a></p>
     </div>
   </footer>
 
-  </main>
+  <script src="../../lang.js"></script>
+  <script src="../../main.js"></script>
+  <script src="../static/js/project.js"></script>
 </body>
 </html>

@@ -53,7 +53,6 @@
   <!-- Preconnect for performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://ajax.googleapis.com">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
 
   <title>QUIVER</title>
@@ -62,139 +61,11 @@
   <link rel="icon" type="image/png" href="static/quiver/quiver_logo.png">
   <link rel="apple-touch-icon" href="static/quiver/quiver_logo.png">
 
-  <!-- Critical CSS - Load synchronously -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.1/css/bulma.min.css">
-  <link rel="stylesheet" href="static/css/index.css">
-
-  <!-- Non-critical CSS - Load asynchronously -->
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.3/dist/css/bulma-carousel.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/npm/bulma-slider@2.0.4/dist/css/bulma-slider.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-  <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-
-  <!-- Fallback for browsers that don't support preload -->
-  <noscript>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-carousel@4.0.3/dist/css/bulma-carousel.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma-slider@2.0.4/dist/css/bulma-slider.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-  </noscript>
+  <link rel="stylesheet" href="../../style.css">
+  <link rel="stylesheet" href="../static/css/project.css">
 
   <!-- Fonts - Optimized loading -->
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
-
-  <!-- Site navbar styles -->
-  <style>
-    .site-navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 clamp(1.5rem, 5vw, 4rem);
-      background: #f5f3ef;
-      border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      z-index: 10000;
-      gap: 1rem;
-    }
-    .site-navbar__brand {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-      flex-shrink: 0;
-      text-decoration: none;
-    }
-    .site-navbar__name {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.25rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: #1c1e1b;
-      line-height: 1.15;
-    }
-    .site-navbar__title {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.01em;
-      color: #666963;
-    }
-    .site-navbar__links {
-      display: flex;
-      gap: 2.4rem;
-      align-items: center;
-      margin: 0 auto;
-    }
-    .site-nav-link {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      font-size: 0.875rem;
-      font-weight: 500;
-      letter-spacing: 0.01em;
-      color: #4a4d48;
-      position: relative;
-      transition: color 0.28s ease;
-      text-decoration: none;
-    }
-    .site-nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0; bottom: -3px;
-      width: 0; height: 1.5px;
-      background: #4d7a52;
-      transition: width 0.28s ease;
-    }
-    .site-nav-link:hover { color: #456e4a; }
-    .site-nav-link:hover::after { width: 100%; }
-    .site-hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 4px;
-      flex-shrink: 0;
-    }
-    .site-hamburger span {
-      display: block;
-      width: 24px; height: 1.5px;
-      background: #1c1e1b;
-      transition: 0.28s ease;
-    }
-    .site-mobile-nav {
-      display: none;
-      flex-direction: column;
-      position: fixed;
-      top: 72px; left: 0; right: 0;
-      background: #f5f3ef;
-      border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      z-index: 9999;
-      overflow: hidden;
-      max-height: 0;
-      transition: max-height 0.35s ease;
-    }
-    .site-mobile-nav.open { max-height: 260px; }
-    .site-mobile-nav .site-nav-link {
-      padding: 1rem 2rem;
-      border-bottom: 1px solid rgba(28, 30, 27, 0.08);
-      font-size: 1rem;
-      display: block;
-    }
-    #main-content { margin-top: 72px; }
-    .more-works-container { top: calc(72px + 1rem) !important; }
-    /* Phones: keep the More Works dropdown below the button instead of above it, behind the navbar */
-    @media (max-width: 768px) {
-      .more-works-container { bottom: auto !important; }
-      .more-works-dropdown { top: calc(100% + 0.5rem) !important; bottom: auto !important; right: 0 !important; width: calc(100vw - 2rem) !important; }
-    }
-    @media (max-width: 640px) {
-      .site-navbar__links { display: none; }
-      .site-hamburger { display: flex; }
-      .site-mobile-nav { display: flex; }
-      .site-navbar__title { display: none; }
-    }
-  </style>
 
   <!-- MathJax for equation rendering -->
   <script>
@@ -208,42 +79,6 @@
     };
   </script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-
-  <!-- Defer non-critical JavaScript -->
-  <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/js/all.min.js"></script>
-  <script defer src="static/js/bulma-carousel.js"></script>
-  <script defer src="static/js/bulma-slider.js"></script>
-  <script defer src="static/js/index.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var btn = document.getElementById('siteHamburger');
-      var nav = document.getElementById('siteMobileNav');
-      if (!btn || !nav) return;
-      btn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        btn.setAttribute('aria-expanded', open);
-        var spans = btn.querySelectorAll('span');
-        if (open) {
-          spans[0].style.cssText = 'transform:translateY(6.5px) rotate(45deg)';
-          spans[1].style.cssText = 'opacity:0;transform:scaleX(0)';
-          spans[2].style.cssText = 'transform:translateY(-6.5px) rotate(-45deg)';
-        } else {
-          spans.forEach(function (s) { s.style.cssText = ''; });
-        }
-      });
-      document.addEventListener('click', function (e) {
-        if (!btn.contains(e.target) && !nav.contains(e.target)) {
-          nav.classList.remove('open');
-          btn.querySelectorAll('span').forEach(function (s) { s.style.cssText = ''; });
-        }
-      });
-      var nb = document.querySelector('.site-navbar');
-      window.addEventListener('scroll', function () {
-        nb.style.boxShadow = window.scrollY > 10 ? '0 2px 20px rgba(0,0,0,0.07)' : 'none';
-      }, { passive: true });
-    });
-  </script>
 
   <!-- Structured Data for Academic Papers -->
   <script type="application/ld+json">
@@ -299,234 +134,85 @@
   }
   </script>
 
-  <style>
-    .affiliation-block {
-      font-size: 0.85em;
-      color: #4a4d48;
-      margin-top: 0.6rem;
-      line-height: 1.8;
-    }
-    .affiliation-block sup {
-      font-weight: 500;
-      color: #456e4a;
-    }
-    .publication-logo {
-      width: 320px;
-      height: auto;
-      margin: 0 auto 1.2rem;
-      display: block;
-      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.10));
-    }
-    @media screen and (max-width: 768px) {
-      .publication-logo {
-        width: 155px;
-        margin-bottom: 1rem;
-      }
-    }
-    .results-table th {
-      background-color: #ece9e3;
-      font-weight: 500;
-    }
-    .results-table td, .results-table th {
-      vertical-align: middle;
-      text-align: center;
-    }
-    .results-table td:first-child, .results-table th:first-child {
-      text-align: left;
-    }
-    .figure-caption {
-      font-size: 0.85em;
-      color: #666963;
-      text-align: center;
-      margin-top: 0.6rem;
-      line-height: 1.5;
-    }
-    .math-section .content p {
-      margin-bottom: 0.8rem;
-    }
-    .eq-block {
-      margin: 1.2rem 0;
-    }
-    mjx-container[display="true"] {
-      overflow-x: visible !important;
-    }
-    .section-subtitle {
-      font-size: 1.1em;
-      font-weight: 500;
-      margin-top: 1.5rem;
-      margin-bottom: 0.5rem;
-      color: #4a4d48;
-    }
-    .correspondence em { font-style: normal; }
-    .correspondence {
-      font-size: 0.82em;
-      color: #666963;
-      margin-top: 0.5rem;
-      font-family: var(--font-mono);
-    }
-    .quiver-label {
-      font-variant: small-caps;
-      letter-spacing: 0.02em;
-    }
-    .highlight-row td {
-      background-color: #edf2ee !important;
-      font-weight: 500;
-    }
-  </style>
 </head>
 <body>
 
   <!-- ───────────────────── NAVBAR ───────────────────── -->
-  <header class="site-navbar">
-    <div class="site-navbar__brand">
-      <span class="site-navbar__name">Dr. Aritra Bal, PhD</span>
-      <span class="site-navbar__title">Particle physicist &amp; ML researcher</span>
+  <header class="navbar">
+    <div class="navbar__brand">
+      <span class="navbar__name" data-i18n="navbar.name">Dr. Aritra Bal, PhD</span>
+      <span class="navbar__title" data-i18n="navbar.title">Particle physicist &amp; ML researcher</span>
     </div>
-    <nav class="site-navbar__links">
-      <a href="../../index.html"        class="site-nav-link">Home</a>
-      <a href="../../about.html"        class="site-nav-link">About me</a>
-      <a href="../../research.html"     class="site-nav-link">Research</a>
-      <a href="../../publications.html" class="site-nav-link">Publications</a>
+    <nav class="navbar__links">
+      <a href="../../index.html"        class="nav-link"  data-i18n="nav.home">Home</a>
+      <a href="../../about.html"        class="nav-link"  data-i18n="nav.about">About me</a>
+      <a href="../../research.html"     class="nav-link"  data-i18n="nav.research">Research</a>
+      <a href="../../publications.html" class="nav-link"  data-i18n="nav.publications">Publications</a>
+      <a href="../index.html"           class="nav-link active" data-i18n="nav.projects">Projects</a>
     </nav>
-    <button class="site-hamburger" id="siteHamburger" aria-label="Toggle menu">
+    <button class="lang-btn" id="langBtn" aria-label="Switch language"><span class="lang-opt is-active" data-lang="en">EN</span><span class="lang-opt" data-lang="de">DE</span></button>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
   </header>
 
   <!-- Mobile nav drawer -->
-  <div class="site-mobile-nav" id="siteMobileNav">
-    <a href="../../index.html"        class="site-nav-link">Home</a>
-    <a href="../../about.html"        class="site-nav-link">About me</a>
-    <a href="../../research.html"     class="site-nav-link">Research</a>
-    <a href="../../publications.html" class="site-nav-link">Publications</a>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="../../index.html"        class="nav-link"  data-i18n="nav.home">Home</a>
+    <a href="../../about.html"        class="nav-link"  data-i18n="nav.about">About me</a>
+    <a href="../../research.html"     class="nav-link"  data-i18n="nav.research">Research</a>
+    <a href="../../publications.html" class="nav-link"  data-i18n="nav.publications">Publications</a>
+    <a href="../index.html"           class="nav-link active" data-i18n="nav.projects">Projects</a>
   </div>
 
-  <!-- Scroll to Top Button -->
-  <button class="scroll-to-top" onclick="scrollToTop()" title="Scroll to top" aria-label="Scroll to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
+  <main class="project-page">
 
-  <!-- More Works Dropdown -->
-  <div class="more-works-container">
-    <button class="more-works-btn" onclick="toggleMoreWorks()" title="View More Works from Our Lab">
-      <i class="fas fa-flask"></i>
-      More Works
-      <i class="fas fa-chevron-down dropdown-arrow"></i>
-    </button>
-    <div class="more-works-dropdown" id="moreWorksDropdown">
-      <div class="dropdown-header">
-        <h4>More Works from Our Lab</h4>
-        <button class="close-btn" onclick="toggleMoreWorks()">
-          <i class="fas fa-times"></i>
-        </button>
-      </div>
-      <div class="works-list">
-        <a href="https://www.itp.kit.edu/~abal/projects/1P1Q/" class="work-item" target="_blank">
-          <div class="work-info">
-            <h5>One Particle &ndash; One Qubit</h5>
-            <p>Particle physics data encoding for quantum machine learning using the 1P1Q scheme.</p>
-            <span class="work-venue">Physical Review D, 2025</span>
-          </div>
-          <i class="fas fa-external-link-alt"></i>
-        </a>
-      </div>
-    </div>
-  </div>
+    <!-- ===== TITLE ===== -->
+    <header class="project-header">
 
-  <main id="main-content">
+      <img src="static/quiver/quiver_logo.png" alt="QUIVER logo" class="project-logo project-logo--lg">
 
-  <!-- ===== HERO / TITLE ===== -->
-  <section class="hero">
-    <div class="hero-body">
-      <div class="container is-max-desktop">
-        <div class="columns is-centered">
-          <div class="column has-text-centered">
+      <h1 class="project-title">
+        <span class="quiver-label">Quiver</span>:
+        <span class="quiver-label">QU</span>antum-<span class="quiver-label">I</span>nformed
+        <span class="quiver-label">V</span>iews for
+        <span class="quiver-label">E</span>nhanced
+        <span class="quiver-label">R</span>epresentations
+        in Large Machine Learning Models
+      </h1>
 
-            <img
-              src="static/quiver/quiver_logo.png"
-              alt="QUIVER logo"
-              class="publication-logo"
-            >
+      <p class="project-authors">
+        <span class="author"><a href="https://www.itp.kit.edu/~abal/" target="_blank" class="is-self">Aritra Bal</a><sup>1,2</sup>,</span>
+        <span class="author"><a href="#" target="_blank">Michael Binder</a><sup>2</sup>,</span>
+        <span class="author"><a href="https://www.etp.kit.edu/~klute/" target="_blank">Markus Klute</a><sup>2</sup>,</span>
+        <span class="author"><a href="#" target="_blank">Benedikt Maier</a><sup>3</sup>,</span>
+        <span class="author"><a href="https://www.itp.kit.edu/~mspannow/" target="_blank">Michael Spannowsky</a><sup>1,4</sup></span>
+      </p>
 
-            <h1 class="title is-1 publication-title">
-              <span class="quiver-label">Quiver</span>:
-              <span class="quiver-label">QU</span>antum-<span class="quiver-label">I</span>nformed
-              <span class="quiver-label">V</span>iews for
-              <span class="quiver-label">E</span>nhanced
-              <span class="quiver-label">R</span>epresentations
-              in Large Machine Learning Models
-            </h1>
+      <p class="project-affiliations">
+        <sup>1</sup>Institute of Theoretical Physics (ITP), KIT, Karlsruhe, DE &nbsp;&nbsp;
+        <sup>2</sup>Institute of Experimental Particle Physics (ETP), KIT, Karlsruhe, DE<br>
+        <sup>3</sup>Blackett Laboratory, Imperial College of Science and Technology, London, UK &nbsp;&nbsp;
+        <sup>4</sup>Institute for Quantum Materials and Technologies, KIT, Karlsruhe, DE
+      </p>
 
-            <div class="is-size-5 publication-authors">
-              <span class="author-block">
-                <a href="https://www.itp.kit.edu/~abal/" target="_blank">Aritra Bal</a><sup>1,2</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="#" target="_blank">Michael Binder</a><sup>2</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="https://www.etp.kit.edu/~klute/" target="_blank">Markus Klute</a><sup>2</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="#" target="_blank">Benedikt Maier</a><sup>3</sup>,&nbsp;</span>
-              <span class="author-block">
-                <a href="https://www.itp.kit.edu/~mspannow/" target="_blank">Michael Spannowsky</a><sup>1,4</sup>
-              </span>
-            </div>
+      <p class="project-venue">ICML 2026 AI4Physics Workshop &nbsp;&middot;&nbsp; Seoul, Korea</p>
+      <p class="correspondence">Correspondence: <a href="mailto:aritra.bal@kit.edu">aritra.bal@kit.edu</a></p>
 
-            <div class="affiliation-block">
-              <sup>1</sup>Institute of Theoretical Physics (ITP), KIT, Karlsruhe, DE &nbsp;&nbsp;
-              <sup>2</sup>Institute of Experimental Particle Physics (ETP), KIT, Karlsruhe, DE<br>
-              <sup>3</sup>Blackett Laboratory, Imperial College of Science and Technology, London, UK &nbsp;&nbsp;
-              <sup>4</sup>Institute for Quantum Materials and Technologies, KIT, Karlsruhe, DE
-            </div>
+      <p class="project-links">
+        <a href="#" target="_blank" rel="noopener" class="project-link">Paper</a>
+        <span class="project-links__sep" aria-hidden="true">&middot;</span>
+        <a href="#" target="_blank" rel="noopener" class="project-link">Code</a>
+        <span class="project-links__sep" aria-hidden="true">&middot;</span>
+        <a href="https://arxiv.org/abs/2606.02785" target="_blank" rel="noopener" class="project-link">arXiv</a>
+      </p>
 
-            <p class="correspondence">
-              <em>ICML 2026 AI4Physics Workshop &nbsp;&middot;&nbsp; Seoul, Korea &nbsp;&middot;&nbsp;
-              Correspondence: <a href="mailto:aritra.bal@kit.edu">aritra.bal@kit.edu</a></em>
-            </p>
-
-            <div class="column has-text-centered">
-              <div class="publication-links">
-
-                <span class="link-block">
-                  <a href="#" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fas fa-file-pdf"></i></span>
-                    <span>Paper</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="#" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="fab fa-github"></i></span>
-                    <span>Code</span>
-                  </a>
-                </span>
-
-                <span class="link-block">
-                  <a href="https://arxiv.org/abs/2606.02785" target="_blank"
-                     class="external-link button is-normal is-rounded is-dark">
-                    <span class="icon"><i class="ai ai-arxiv"></i></span>
-                    <span>arXiv</span>
-                  </a>
-                </span>
-
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </header>
 
 
-  <!-- ===== ABSTRACT ===== -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <div class="columns is-centered has-text-centered">
-        <div class="column is-four-fifths">
-          <h2 class="title is-3">Abstract</h2>
-          <div class="content has-text-justified">
+    <!-- ===== ABSTRACT ===== -->
+    <section class="project-section">
+      <h2>Abstract</h2>
             <p>
               Large machine learning models benefit substantially from multimodal inputs that
               provide a complementary view of the same example. We introduce
@@ -563,21 +249,15 @@
               of model architectures via targeted modifications, well before the advent
               of fault-tolerant quantum hardware.
             </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ===== METHODS / MATH ===== -->
-  <section class="section math-section">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">The <span class="quiver-label">Quiver</span> Paradigm</h2>
+    <!-- ===== METHODS / MATH ===== -->
+    <section class="project-section">
+      <h2>The <span class="quiver-label">Quiver</span> Paradigm</h2>
 
-      <div class="content has-text-justified">
 
-        <h3 class="title is-4">Quantum Fisher Information Matrix</h3>
+        <h3>Quantum Fisher Information Matrix</h3>
         <p>
           A variational quantum circuit (VQC) prepares a parameterized pure state
         </p>
@@ -616,7 +296,7 @@
           message-passing networks.
         </p>
 
-        <h3 class="title is-4" style="margin-top: 1.8rem;">The 2A2Q Molecular Embedding</h3>
+        <h3>The 2A2Q Molecular Embedding</h3>
         <p>
           For the QM9 molecular dataset, <span class="quiver-label">Quiver</span> uses a novel
           <strong>two-atom&ndash;two-qubit (2A2Q)</strong> embedding. Each molecule is
@@ -677,7 +357,7 @@
           edge-state vectors in the downstream graph neural network.
         </p>
 
-        <h3 class="title is-4" style="margin-top: 1.8rem;">Injecting the QFIM into Classical Models</h3>
+        <h3>Injecting the QFIM into Classical Models</h3>
         <p>
           <span class="quiver-label">Quiver</span> is architecture-agnostic. For <strong>transformer backbones</strong>
           (jet classification via the Particle Transformer), the QFIM channels are
@@ -716,19 +396,16 @@
           genuine geometric prior rather than generic parameter capacity.
         </p>
 
-      </div>
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ===== RESULTS ===== -->
-  <section class="section hero is-light">
-    <div class="container is-max-desktop">
-      <h2 class="title is-3 has-text-centered">Results</h2>
+    <!-- ===== RESULTS ===== -->
+    <section class="project-section">
+      <h2>Results</h2>
 
       <!-- Jet Classification -->
-      <h3 class="title is-4">Jet Flavor Classification (JetClass)</h3>
-      <p class="has-text-justified" style="margin-bottom: 1.2rem;">
+      <h3>Jet Flavor Classification (JetClass)</h3>
+      <p>
         We evaluate <span class="quiver-label">Quiver</span> on the binary top-quark vs. QCD-background classification
         task in the JetClass dataset, using the Particle Transformer (ParT, 2.14M
         parameters) as the classical baseline. The <span class="quiver-label">Quiver</span>-augmented variant
@@ -738,8 +415,9 @@
         evaluated at signal efficiency \(\epsilon_S = 0.5\).
       </p>
 
-      <div class="table-container" style="margin-bottom: 2rem; overflow-x: auto;">
-        <table class="table is-bordered is-striped is-hoverable is-fullwidth results-table">
+      <figure class="project-figure">
+        <div class="table-scroll">
+        <table class="results-table">
           <thead>
             <tr>
               <th>Features</th>
@@ -818,19 +496,20 @@
             </tr>
           </tbody>
         </table>
-        <p class="figure-caption">
+        </div>
+        <figcaption class="figure-caption">
           Table 1: Comparison of ParT and <span class="quiver-label">Quiver</span> on the top-quark tagging task.
           <em>Kinematics</em>: kinematic features only (\(\log p_{T,\text{rel}}, \Delta\eta, \Delta\phi\)
           plus four-vectors).
           <em>Full</em>: kinematics plus calorimeter deposits, particle-ID flags, and
           impact-parameter features.
           <span class="quiver-label">Quiver</span> rows are shaded.
-        </p>
-      </div>
+        </figcaption>
+      </figure>
 
       <!-- Molecular Regression Figure -->
-      <h3 class="title is-4" style="margin-top: 1.5rem;">Molecular Property Regression (QM9)</h3>
-      <p class="has-text-justified" style="margin-bottom: 1.2rem;">
+      <h3>Molecular Property Regression (QM9)</h3>
+      <p>
         QDimeNet++ reduces the test MAE on the HOMO&ndash;LUMO gap task from
         \(72.42 \pm 1.52\,\text{meV}\) (DimeNet++ baseline) to
         <strong>\(67.92 \pm 1.98\,\text{meV}\)</strong>, a
@@ -843,14 +522,9 @@
         remaining positive within \(\pm 1\sigma\) across all ten paired seeds.
       </p>
 
-      <div class="columns is-centered">
-        <div class="column is-four-fifths">
-          <img
-            src="static/quiver/dimenet_val_mae.png"
-            alt="Validation MAE curves during training for DimeNet++ and QDimeNet++"
-            style="width: 100%; height: auto; border-radius: 6px; display: block;"
-          >
-          <p class="figure-caption">
+      <figure class="project-figure">
+        <img src="static/quiver/dimenet_val_mae.png" alt="Validation MAE curves during training for DimeNet++ and QDimeNet++">
+        <figcaption class="figure-caption">
             Figure 1: Validation MAE during training for DimeNet++ and QDimeNet++.
             <em>Upper panel:</em> MAE (meV) vs. epoch; solid lines show the mean across
             \(N = 10\) paired seeds (smoothed with a 3-epoch rolling window), shaded bands
@@ -858,21 +532,17 @@
             <em>Lower panel:</em> Per-epoch paired difference
             \(\Delta\text{MAE} = \text{MAE}_\text{DimeNet++} - \text{MAE}_\text{QDimeNet++}\);
             positive values indicate lower MAE for QDimeNet++.
-          </p>
-        </div>
-      </div>
+          </figcaption>
+      </figure>
 
-    </div>
-  </section>
+    </section>
 
 
-  <!-- ===== BIBTEX ===== -->
-  <section class="section" id="BibTeX">
-    <div class="container is-max-desktop content">
+    <!-- ===== BIBTEX ===== -->
+    <section class="project-section" id="BibTeX">
       <div class="bibtex-header">
-        <h2 class="title">BibTeX</h2>
-        <button class="copy-bibtex-btn" onclick="copyBibTeX()" title="Copy BibTeX to clipboard">
-          <i class="fas fa-copy"></i>
+        <h2>BibTeX</h2>
+        <button class="copy-bibtex-btn" type="button" title="Copy BibTeX to clipboard">
           <span class="copy-text">Copy</span>
         </button>
       </div>
@@ -885,32 +555,50 @@
       primaryClass={cs.LG},
       url={https://arxiv.org/abs/2606.02785}, 
 }</code></pre>
-    </div>
-  </section>
+    </section>
 
 
+  </main>
+
+  <!-- ───────────────────── FOOTER ───────────────────── -->
   <footer class="footer">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="content">
-            <p>
-              This page was built using the
-              <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a>
-              which was adopted from the
-              <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page.
-              You are free to borrow the source code of this website, we just ask that you
-              link back to this page in the footer.<br>
-              This website is licensed under a
-              <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">
-                Creative Commons Attribution-ShareAlike 4.0 International License</a>.
-            </p>
-          </div>
-        </div>
-      </div>
+    <div class="footer__links">
+
+      <a href="https://github.com/neutrino-man4" target="_blank" rel="noopener" class="footer__icon-link" aria-label="GitHub">
+        <span class="footer__icon footer__icon--github" aria-hidden="true"></span>
+        <span>GitHub</span>
+      </a>
+
+      <span class="footer__sep"></span>
+
+      <a href="https://scholar.google.com/citations?user=IcomXjAAAAAJ&hl=en" target="_blank" rel="noopener" class="footer__icon-link" aria-label="Google Scholar">
+        <span class="footer__icon footer__icon--scholar" aria-hidden="true"></span>
+        <span>Google Scholar</span>
+      </a>
+
+      <span class="footer__sep"></span>
+
+      <a href="mailto:aritra.bal@dont-spam-kit.edu" class="footer__icon-link" aria-label="Email">
+        <span class="footer__icon footer__icon--mail" aria-hidden="true"></span>
+        <span>Email</span>
+      </a>
+
+      <span class="footer__sep"></span>
+
+      <a href="https://inspirehep.net/authors/1809400" target="_blank" rel="noopener" class="footer__icon-link" aria-label="INSPIRE-HEP">
+        <span>INSPIRE-HEP</span>
+      </a>
+
+    </div>
+    <div class="footer__right">
+      <p class="footer__plots-hint">Click <a href="https://www.itp.kit.edu/~abal/plots/" target="_blank" rel="noopener" class="footer__plots-link">here</a> for plots</p>
+      <p class="footer__copy" data-i18n="footer.copy">&copy; 2026 Aritra Bal &nbsp;&middot;&nbsp; Karlsruhe Institute of Technology</p>
+      <p class="footer__copy footer__credit">Page layout adapted from the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener">Academic Project Page Template</a></p>
     </div>
   </footer>
 
-  </main>
+  <script src="../../lang.js"></script>
+  <script src="../../main.js"></script>
+  <script src="../static/js/project.js"></script>
 </body>
 </html>
