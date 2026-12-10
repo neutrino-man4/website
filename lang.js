@@ -27,6 +27,24 @@
       /* Footer — shared */
       'footer.copy': '\u00a9 2026 Aritra Bal \u00a0\u00b7\u00a0 Karlsruhe Institute of Technology',
 
+      /* ── projects/index.html ──────────────────────────── */
+      'proj.label':        'Research',
+      'proj.title':        'Projects',
+      'proj.subtitle':     'Minimalist project pages for selected research works with a large ML component.',
+      'proj.view':         'View project',
+      'proj.1p1q.desc':    'A per-particle quantum encoding scheme assigning each jet constituent to a single qubit. Demonstrated via a quantum autoencoder for anomaly detection and a variational quantum classifier for top-quark jet tagging, validated on real CMS experimental data.',
+      'proj.quiver.desc':  'Enriches classical ML models with a quantum Fisher information view derived from variational quantum circuits, yielding richer feature representations. Demonstrates improved jet tagging at the LHC and molecular property prediction on the QM9 dataset.',
+      'proj.fisher.desc':  'Weight-space repair of jet taggers trained on one Monte-Carlo generator: the Fisher information matrix locates the layers most sensitive to a change of generator (Fisher scouting) and the directions along which to adjust their weights (Fisher steering). Demonstrated for a CNN and ParticleNet across Herwig and Pythia.',
+      'proj.tag.qml':      'Quantum ML',
+      'proj.tag.jet':      'Jet physics',
+      'proj.tag.anomaly':  'Anomaly detection',
+      'proj.tag.qfisher':  'Quantum Fisher',
+      'proj.tag.tagging':  'Jet tagging',
+      'proj.tag.mol':      'Molecular ML',
+      'proj.tag.fisher':   'Fisher information',
+      'proj.tag.qg':       'Quark-gluon tagging',
+      'proj.tag.domain':   'Domain adaptation',
+
       /* ── index.html ───────────────────────────────────── */
       'hero.heading': 'I am\u00a0Aritra,<br/>a physicist at the<br/><em>Karlsruhe Institute<br/>of Technology.</em>',
       'hero.sub':     'I work at the intersection of fundamental physics and AI, developing novel methods in the search for new physics at high energy colliders, using machine learning and quantum computing.',
@@ -142,6 +160,24 @@
 
       /* Footer */
       'footer.copy': '\u00a9 2026 Aritra Bal \u00a0\u00b7\u00a0 Karlsruher Institut f\u00fcr Technologie',
+
+      /* ── projects/index.html ──────────────────────────── */
+      'proj.label':        'Forschung',
+      'proj.title':        'Projekte',
+      'proj.subtitle':     'Projektseiten zu ausgewählten Forschungsarbeiten mit großem ML-Anteil.',
+      'proj.view':         'Zum Projekt',
+      'proj.1p1q.desc':    'Ein Quanten-Kodierungsschema auf Teilchenebene, das jedem Jet-Konstituenten ein einzelnes Qubit zuordnet. Demonstriert mit einem Quanten-Autoencoder zur Anomalieerkennung und einem variationellen Quantenklassifikator für das Tagging von Top-Quark-Jets, validiert an realen Messdaten des CMS-Experiments.',
+      'proj.quiver.desc':  'Erweitert klassische ML-Modelle um eine Sicht der Quanten-Fisher-Information, abgeleitet aus variationellen Quantenschaltkreisen, und liefert so reichhaltigere Merkmalsdarstellungen. Zeigt verbessertes Jet-Tagging am LHC und die Vorhersage molekularer Eigenschaften auf dem QM9-Datensatz.',
+      'proj.fisher.desc':  'Reparatur von Jet-Taggern, die mit einem Monte-Carlo-Generator trainiert wurden, im Gewichtsraum: Die Fisher-Informationsmatrix findet die Schichten, die am stärksten auf einen Generatorwechsel reagieren (Fisher Scouting), und die Richtungen, entlang derer ihre Gewichte angepasst werden (Fisher Steering). Demonstriert für ein CNN und ParticleNet zwischen Herwig und Pythia.',
+      'proj.tag.qml':      'Quanten-ML',
+      'proj.tag.jet':      'Jetphysik',
+      'proj.tag.anomaly':  'Anomalieerkennung',
+      'proj.tag.qfisher':  'Quanten-Fisher',
+      'proj.tag.tagging':  'Jet-Tagging',
+      'proj.tag.mol':      'Molekulares ML',
+      'proj.tag.fisher':   'Fisher-Information',
+      'proj.tag.qg':       'Quark-Gluon-Tagging',
+      'proj.tag.domain':   'Domänenanpassung',
 
       /* ── index.html ───────────────────────────────────── */
       'hero.heading': 'Ich bin Aritra,<br/>Physiker am<br/><em>Karlsruher Institut<br/>f\u00fcr Technologie.</em>',
